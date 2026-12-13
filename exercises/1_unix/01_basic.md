@@ -18,7 +18,7 @@ pwd
 
 It should display something like:
 
-  ``/home/manager/course_data/unix/practical/Notebooks``
+  ``/home/manager/course_data/unix``
 
 Then continue through the course, entering any commands that you encounter (highlighted in a grey box with a keyboard symbol) into your terminal window. Let's start by moving into the directory called `basic`:
 
@@ -35,13 +35,13 @@ Before getting started there are some general points to remember that will make 
 
 _Directories_ are the Unix equivalent of folders on a PC or Mac. They are organised in a hierarchy, so directories can have sub-directories and so on. Directories are very useful for organising your work and keeping your account tidy - for example, if you have more than one project, you can organise the files for each project into different directories to keep them separate. You can think of directories as rooms in a house. You can only be in one room (directory) at a time. When you are in a room you can see everything in that room easily. To see things in other rooms, you have to go to the appropriate door and crane your head around. Unix works in a similar manner, moving from directory to directory to access files. The location or directory that you are in is referred to as the current working directory.
 
-For the file called `index.ipynb` under the `unix` directory, the location or full pathname can be expressed as:
+For the file called `Styphi.fa` in the `basic/Styphi` directory under the `unix` directory, the location or full pathname can be expressed as:
 
 ```bash
-ls /home/manager/course_data/unix/practical/Notebooks/index.ipynb
+ls /home/manager/course_data/unix/basic/Styphi/Styphi.fa
 ```
 
-![Directory structure](../../course_data/unix/practical/Notebooks/basic/directory_structure.png)
+![Directory structure](../../docs/images/unix_directory_structure.svg)
 
 ## pwd - find where you are
 
@@ -193,7 +193,7 @@ pwd
 
 It should return the result below, if not then you are not in the Styphi directory. 
 
-  ``/home/manager/course_data/unix/practical/Notebooks/basic/Styphi``
+  ``/home/manager/course_data/unix/basic/Styphi``
 
 ## cp - copy a file
 

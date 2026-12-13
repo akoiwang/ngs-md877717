@@ -33,6 +33,8 @@
         // Show students only the exercises in the file explorer.
         "files.exclude": {
           "course_data": true,
+          "original_materials": true,
+          "docs": true,
           "tools": true,
           "tests": true,
           ".github": true,

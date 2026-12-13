@@ -10,7 +10,7 @@ Therefore you need a coordinated workflow, driven by standard software to bring 
 
 The figure below outlines a typical NGS workflow:
 
-![Typical NGS Workflow](../../course_data/read_alignment/practical/Notebooks/images/workflow.png "Typical NGS Workflow")
+![Typical NGS Workflow](../../original_materials/read_alignment/practical/Notebooks/images/workflow.png "Typical NGS Workflow")
 
 In this part of the tutotial, we have two lanes of illumina sequencing data produced from a single library of yeast. We will use the BWA aligner to align the data to the Saccromyces cerevisiae genome
 (ftp://ftp.ensembl.org/pub/current_fasta/saccharomyces_cerevisiae/dna/) and produce a merged BAM file for the library. 
@@ -189,17 +189,17 @@ igv &
 
 **On the top menu bar go to ' _Genomes –> Load Genome From File..._ ', go to the "ref" directory and select the file "Saccharomyces_cerevisiae.R64-1-1.dna.toplevel.fa" and click ' _Open_ '.**
 
-![Loading the yeast reference genome](../../course_data/read_alignment/practical/Notebooks/images/load-yeast-ref.png "Loading the yeast reference genome")
+![Loading the yeast reference genome](../../original_materials/read_alignment/practical/Notebooks/images/load-yeast-ref.png "Loading the yeast reference genome")
 
-![Loading the yeast reference genome from a file](../../course_data/read_alignment/practical/Notebooks/images/yeast-ref-dialog.png "Loading the yeast reference genome from a file")
+![Loading the yeast reference genome from a file](../../original_materials/read_alignment/practical/Notebooks/images/yeast-ref-dialog.png "Loading the yeast reference genome from a file")
 
 ### Load the alignment
 
 **To load the merged BAM file, on the top menu bar go to ' _File –> Load from File..._ ' and select the library BAM file that you created in the previous step.**
 
-![Loading the yeast alignment"](../../course_data/read_alignment/practical/Notebooks/images/load-yeast-bam.png "Loading the yeast alignment")
+![Loading the yeast alignment"](../../original_materials/read_alignment/practical/Notebooks/images/load-yeast-bam.png "Loading the yeast alignment")
 
-![Loading the yeast alignment](../../course_data/read_alignment/practical/Notebooks/images/yeast-bam-dialog.png "Loading the yeast alignment")
+![Loading the yeast alignment](../../original_materials/read_alignment/practical/Notebooks/images/yeast-bam-dialog.png "Loading the yeast alignment")
 
 ## Exercises
 

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 610" width="960" height="610" font-family="Arial, Helvetica, sans-serif">
+<rect width="960" height="610" fill="#ffffff"/>
+<g stroke="#000" stroke-width="3" fill="none">
+<path d="M470 58V82"/>
+<path d="M380 82H560"/>
+<path d="M380 82V108"/>
+<path d="M560 82V108"/>
+<path d="M380 138V162"/>
+<path d="M380 162H380"/>
+<path d="M380 162V188"/>
+<path d="M380 218V242"/>
+<path d="M380 242H380"/>
+<path d="M380 242V268"/>
+<path d="M380 298V327"/>
+<path d="M300 327H830"/>
+<path d="M300 327V358"/>
+<path d="M610 327V358"/>
+<path d="M830 327V358"/>
+<path d="M300 388V422"/>
+<path d="M70 422H550"/>
+<path d="M70 422V458"/>
+<path d="M190 422V458"/>
+<path d="M300 422V458"/>
+<path d="M400 422V458"/>
+<path d="M550 422V458"/>
+<path d="M70 488V517"/>
+<path d="M60 517H205"/>
+<path d="M60 517V548"/>
+<path d="M205 517V548"/>
+</g><g font-size="22" font-weight="700" text-anchor="middle" fill="#000">
+<text x="470" y="50">/</text>
+<text x="380" y="130">/home</text>
+<text x="560" y="130">/usr</text>
+<text x="380" y="210">/manager</text>
+<text x="380" y="290">/course_data</text>
+<text x="300" y="380">/unix</text>
+<text x="610" y="380">/data_formats</text>
+<text x="830" y="380">/read_alignment</text>
+<text x="70" y="480">/basic</text>
+<text x="190" y="480">/files</text>
+<text x="300" y="480">/grep</text>
+<text x="400" y="480">/awk</text>
+<text x="550" y="480">/advanced_bash</text>
+<text x="60" y="570">/Styphi</text>
+<text x="205" y="570">/Pfalciparum</text>
+</g></svg>

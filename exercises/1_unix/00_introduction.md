@@ -60,7 +60,7 @@ You can follow this tutorial by typing all the commands you see into a terminal 
 To get started, type the command below into the Terminal on the right:
 
 ```bash
-cd /home/manager/course_data/unix/practical/Notebooks
+cd /home/manager/course_data/unix
 ```
 
 Now you can follow the instructions in the tutorial from here.

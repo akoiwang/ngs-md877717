@@ -18,12 +18,19 @@ samtools --version | head -1; bcftools --version | head -1
 bwa 2>&1 | grep Version; picard MarkDuplicates --version 2>&1 | tail -1
 
 step "Module 1: Unix"
-cd /home/manager/course_data/unix/practical/Notebooks
-ls /home/manager/course_data/unix/practical/Notebooks/index.ipynb
-cd basic/Styphi && ls Styphi.fa Styphi.gff Styphi.noseq.gff && cd ../..
-[ "$(find . -name '*.gff' | wc -l)" -gt 0 ]
-cd grep && grep -c '>' sequences.fasta && cd ..
-cd awk && awk -F"\t" '$3=="gene"' genes.gff | wc -l && cd ..
+cd /home/manager/course_data/unix
+ls /home/manager/course_data/unix/basic/Styphi/Styphi.fa
+cd basic && ls Pfalciparum Styphi && cd Styphi && ls Styphi.fa Styphi.gff Styphi.noseq.gff
+[ "$(pwd)" = /home/manager/course_data/unix/basic/Styphi ]
+cd ../../files && wc -l Pfalciparum.bed
+cd ../grep && grep -c '>' sequences.fasta
+cd ../awk && awk -F"\t" '$3=="gene"' genes.gff | wc -l
+cd ../advanced_bash
+for filename in loop_files/*; do wc $filename; done
+./options_example.sh test_file 2
+./options_example.3.sh || true   # prints its usage message
+test -s exercise_3.gff
+[ "$(find ~/course_data/unix -name '*.gff' | wc -l)" -gt 0 ]
 man -P cat grep | head -3
 
 step "Module 2: File formats and QC"

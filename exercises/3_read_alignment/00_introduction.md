@@ -7,7 +7,7 @@
 ## Introduction
 Sequence alignment in NGS is the process of determining the most likely source of the observed DNA sequencing read within the reference genome sequence.
 
-![NGS Read Alignment](../../course_data/read_alignment/practical/Notebooks/images/alignment.png "NGS Read Alignment")
+![NGS Read Alignment](../../original_materials/read_alignment/practical/Notebooks/images/alignment.png "NGS Read Alignment")
 
 ### Why align?
 There are typical inferences you can make from an alignment of NGS data against a reference genome:
@@ -16,7 +16,7 @@ There are typical inferences you can make from an alignment of NGS data against 
 * Transcript abundance: Instead of a microarray, you could use alignment to genome to quantify expression: more sensitive
 * Ab-initio transcript discovery: you can see a pileup from RNA seq data showing evidence for an exon which was previously missed or an exon which is being skipped in a transcript.
 
-![Uses of Read Alignment](../../course_data/read_alignment/practical/Notebooks/images/alignment-uses.png "Uses of Read Alignment")
+![Uses of Read Alignment](../../original_materials/read_alignment/practical/Notebooks/images/alignment-uses.png "Uses of Read Alignment")
 
 ## Learning outcomes
 On completion of the tutorial, you can expect to be able to:

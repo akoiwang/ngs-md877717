@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 """Build the read-only student exercise pages in exercises/ from the
-original CC BY 4.0 notebooks in course_data/*/practical/Notebooks/.
+original CC BY 4.0 notebooks in original_materials/*/practical/Notebooks/.
+
+The practice data that students work on lives in course_data/ (copied to
+/home/manager/course_data in the codespace). For the Unix module it was
+moved up from unix/practical/Notebooks/ to unix/, so the paths below are
+rewritten to match.
 
 The notebooks themselves are left untouched. Every change made for the
 Codespaces environment is listed in FIXES below, so it is easy to see
@@ -68,9 +73,18 @@ GLOBAL = [
 # Page-specific fixes: (old, new). Each one must match at least once,
 # so the build fails loudly if the original notebooks ever change.
 FIXES = {
+    ("unix", "index"): [
+        ("cd /home/manager/course_data/unix/practical/Notebooks", "cd /home/manager/course_data/unix"),
+    ],
     ("unix", "basic"): [
+        ("``/home/manager/course_data/unix/practical/Notebooks``", "``/home/manager/course_data/unix``"),
+        ("For the file called `index.ipynb` under the `unix` directory",
+         "For the file called `Styphi.fa` in the `basic/Styphi` directory under the `unix` directory"),
+        ("ls /home/manager/course_data/unix/practical/Notebooks/index.ipynb",
+         "ls /home/manager/course_data/unix/basic/Styphi/Styphi.fa"),
+        ("](basic/directory_structure.png", "](../../docs/images/unix_directory_structure.svg"),
         ("``/home/manager/pathogen-informatics-training/Notebooks/Unix/basic/Styphi``",
-         "``/home/manager/course_data/unix/practical/Notebooks/basic/Styphi``"),
+         "``/home/manager/course_data/unix/basic/Styphi``"),
         ("`Stypi.gff`", "`Styphi.gff`"),
         ("in the `Unix` directory", "in the `unix` directory (`~/course_data/unix`)"),
     ],
@@ -129,6 +143,11 @@ FIXES = {
 # Whole code cells to replace: {(module, page): {old_cell: new_cell}}
 CODE_CELL_FIXES = {
     ("read_alignment", "index"): {"igv": "igv &"},
+    # The example scripts are not on the PATH, so run them from the current directory.
+    ("unix", "advanced_bash"): {
+        "options_example.sh test_file 2": "./options_example.sh test_file 2",
+        "options_example.3.sh": "./options_example.3.sh",
+    },
 }
 
 LINK_RE = re.compile(r"\[([^\]]+)\]\(([\w-]+)\.ipynb(#[\w-]+)?\)")
@@ -140,9 +159,9 @@ def out_name(i, page):
 
 
 def convert(folder, module, title, pages):
-    nb_dir = ROOT / "course_data" / module / "practical" / "Notebooks"
+    nb_dir = ROOT / "original_materials" / module / "practical" / "Notebooks"
     names = {p: out_name(i, p) for i, p in enumerate(pages)}
-    img_prefix = f"../../course_data/{module}/practical/Notebooks/"
+    img_prefix = f"../../original_materials/{module}/practical/Notebooks/"
     (OUT / folder).mkdir(parents=True, exist_ok=True)
     problems = []
 

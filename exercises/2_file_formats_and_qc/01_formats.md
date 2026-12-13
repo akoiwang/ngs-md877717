@@ -146,7 +146,7 @@ Each of the lines are composed of multiple columns listed below. The first 11 co
 
 The image below provides a visual guide to some of the columns of the SAM format.
 
-![SAM format](../../course_data/data_formats/practical/Notebooks/img/SAM_BAM.png)
+![SAM format](../../original_materials/data_formats/practical/Notebooks/img/SAM_BAM.png)
 
 ### Exercises
 Let's have a look at example.sam. Notice that we can use the standard UNIX operations like __cat__ on this file.
@@ -272,9 +272,9 @@ BAM stores all of the data, this includes every read base, every base quality, a
 
 The figure below displays how reference-based compression works. Instead of saving all the bases of all the reads, only the nucleotides that differ from the reference, and their positions, are kept.
 
-![ ](../../course_data/data_formats/practical/Notebooks/img/CRAM_format.png)
+![ ](../../original_materials/data_formats/practical/Notebooks/img/CRAM_format.png)
 
-![ ](../../course_data/data_formats/practical/Notebooks/img/CRAM_format2.png)
+![ ](../../original_materials/data_formats/practical/Notebooks/img/CRAM_format2.png)
 
 In lossless (no information is lost) mode a CRAM file is 60% of the size of a BAM file, so archives and sequencing centres have moved from BAM to CRAM.
 
@@ -311,7 +311,7 @@ __Q19: How many reads are mapped to region 20025000-20030000 on chromosome 1?__
 ## VCF
 The VCF file format was introduced to store variation data. VCF consists of tab-delimited text and is parsable by standard UNIX commands which makes it flexible and user-extensible. The figure below provides an overview of the different components of a VCF file:
 
-![VCF format](../../course_data/data_formats/practical/Notebooks/img/VCF1.png)
+![VCF format](../../original_materials/data_formats/practical/Notebooks/img/VCF1.png)
 
 ### VCF header
 The VCF header consists of meta-information lines (starting with `##`) and a header line (starting with `#`). All meta-information lines are optional and can be put in any order, except for _fileformat_. This holds the information about which version of VCF is used and must come first. 
@@ -347,9 +347,9 @@ VCF can be compressed with BGZF (bgzip) and  indexed with TBI or CSI (tabix), bu
 
 In BCF files the fields are rearranged for fast access. The following images show the process of converting a VCF file into a BCF file. 
 
-![ ](../../course_data/data_formats/practical/Notebooks/img/VCF2.png)
+![ ](../../original_materials/data_formats/practical/Notebooks/img/VCF2.png)
 
-![ ](../../course_data/data_formats/practical/Notebooks/img/VCF3.png)
+![ ](../../original_materials/data_formats/practical/Notebooks/img/VCF3.png)
 
 Bcftools comprises a set of programs for interacting with VCF and BCF files. It can be used to convert between VCF and BCF and to view or extract records from a region.
 
@@ -423,7 +423,7 @@ __Q24: In how many positions does HG00107 have a non-reference genotype and a re
 ## gVCF
 Often it is not enough to know variant sites only. For instance, we don't know if a site was dropped because it matches the reference or because the data is missing. We sometimes need evidence for both variant and non-variant positions in the genome. In gVCF format, blocks of reference-only sites can be represented in a single record using the "INFO/END" tag. Symbolic alleles (<\*>) are used for incremental calling:
 
-![gVCF](../../course_data/data_formats/practical/Notebooks/img/gVCF.png)
+![gVCF](../../original_materials/data_formats/practical/Notebooks/img/gVCF.png)
 
 ### Exercises
 __Q25: In the above example, what is the size of the reference-only block starting at position 9923?__

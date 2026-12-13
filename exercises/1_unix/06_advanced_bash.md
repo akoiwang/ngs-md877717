@@ -31,7 +31,7 @@ cat options_example.sh
 ```
 
 ```bash
-options_example.sh test_file 2
+./options_example.sh test_file 2
 ```
 
 The options have been used by the script, but the script itself is not very readable. It is better to use names instead of `$1` and `$2`. Here is an improved version of the script that does exactly the same as the previous script, but is more readable.
@@ -69,7 +69,7 @@ You can copy this code into the start of any of your scripts, and easily modify 
 * The line `exit` simply makes the script end, so that no more code is run.
 
 ```bash
-options_example.3.sh
+./options_example.3.sh
 ```
 
 Another check is that the input file really does exist. If it does not exist, then there is no point in trying to run any more code. This can be checked with another `if ... then ... fi` block of code:
