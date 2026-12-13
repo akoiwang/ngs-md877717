@@ -4,7 +4,7 @@
 
 # Welcome to the NGS course
 
-Everything you need is already installed in this codespace: the course data and the tools (`samtools`, `bcftools`, `bwa`, `picard`, `IGV`). You don't need to install anything.
+Everything you need is already installed in this codespace: the course data and the tools (`samtools`, `bcftools`, `bwa`, `picard`, `fastqc`, `IGV`). You don't need to install anything.
 
 ## How this screen works
 

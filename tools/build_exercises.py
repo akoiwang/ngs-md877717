@@ -62,6 +62,42 @@ def html_report_note(folder):
     )
 
 
+FASTQC_SECTION = (
+    "## Raw-read QC with FastQC\n"
+    "Everything above can also be checked **before** alignment, straight from the FASTQ files. "
+    "[FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) is the most widely used tool "
+    "for this. It reads a FASTQ file and writes an HTML report with one section (module) per check: "
+    "base quality per position, GC content, N content, duplication, overrepresented sequences and "
+    "adapter content. Each module gets a ✅ pass, ⚠️ warn or ❌ fail mark.\n\n"
+    "We will check the raw reads in `data/13681_1#18_1.fastq.gz` and `data/13681_1#18_2.fastq.gz` "
+    "(read 1 and read 2 of one paired-end Illumina run). FastQC only writes into a folder that "
+    "already exists, so make one first:\n\n"
+    "```bash\n"
+    "mkdir -p data/fastqc\n"
+    "fastqc -t 2 -o data/fastqc data/13681_1#18_1.fastq.gz data/13681_1#18_2.fastq.gz\n"
+    "```\n\n"
+    "`-t 2` uses two CPU cores (one file each) and `-o` sets the output folder. This takes about a "
+    "minute. Then list what was made:\n\n"
+    "```bash\n"
+    "ls data/fastqc\n"
+    "```\n\n"
+    "There is one `.html` report and one `.zip` file (the same results as text) per FASTQ file. "
+    "Open the two HTML reports."
+    + html_report_note("data/fastqc")
+    + "The page that opens lists the files in the folder: click a `.html` report to open it.\n\n"
+    "> ⚠️ **Warn and fail are rules of thumb, not verdicts.** FastQC's thresholds were tuned for "
+    "random human whole-genome libraries. Some marks are expected for other data, for example "
+    "*Per base sequence content* for RNA-seq or *Sequence duplication* for amplicon data. "
+    "Always ask whether a mark makes sense for your experiment.\n\n"
+    "### Exercises\n\n"
+    "__FQ1: How many reads are in each file, and how long are they? Why must the two numbers be the same?__\n\n"
+    "__FQ2: Which quality encoding does FastQC report? (Hint: look at the Basic Statistics table, and remember the Phred slides)__\n\n"
+    "__FQ3: Look at *Per base sequence quality*. How does quality change along the read? Is read 1 or read 2 better?__\n\n"
+    "__FQ4: Which modules got a warning or a failure?__\n\n"
+    "__FQ5: Look at *Overrepresented sequences* in each report. What are they, and are they a problem?__\n\n"
+    "__FQ6: Would you trim or remove reads before aligning this data? Why?__\n\n"
+)
+
 IGV_NOTE = (
     "\n\n> 🖥️ **IGV in the codespace.** IGV is a desktop program, so here it opens on a "
     "**virtual desktop** in another browser tab. After typing the command, open the **Ports** "
@@ -120,6 +156,13 @@ FIXES = {
         ("Now in your web browser open the file lane1-plots/index.html to view the QC information.",
          "Now open the file `data/lane1-plots/index.html` to view the QC information."
          + html_report_note("data/lane1-plots")),
+        # Added for MD877717: raw-read QC with FastQC, before the samtools stats section.
+        ("## Generating QC stats", FASTQC_SECTION + "## Generating QC stats"),
+    ],
+    ("data_formats", "index"): [
+        ("This should return the help message for samtools, bcftools and picard tools respectively.",
+         "This should return the help message for samtools, bcftools and picard tools respectively, "
+         "and the FastQC version number."),
     ],
     ("data_formats", "conversion"): [
         ("picard FastqToSam F1=data/13681_1#18_1.fastq.gz F2=data/13681_1#18_2.fastq.gz "
@@ -151,6 +194,8 @@ FIXES = {
 # Whole code cells to replace: {(module, page): {old_cell: new_cell}}
 CODE_CELL_FIXES = {
     ("read_alignment", "index"): {"igv": "igv &"},
+    # Added for MD877717: FastQC is part of the QC section.
+    ("data_formats", "index"): {"picard -h": "picard -h\nfastqc --version"},
     # The example scripts are not on the PATH, so run them from the current directory.
     ("unix", "advanced_bash"): {
         "options_example.sh test_file 2": "./options_example.sh test_file 2",

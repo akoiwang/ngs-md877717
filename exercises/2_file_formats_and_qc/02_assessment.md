@@ -60,6 +60,50 @@ Sometimes, air bubbles occur in the flow cell, which can manifest as false indel
 
 ![Indels per cycle](images/indels_per_cycle_comparison.png)
 
+## Raw-read QC with FastQC
+Everything above can also be checked **before** alignment, straight from the FASTQ files. [FastQC](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) is the most widely used tool for this. It reads a FASTQ file and writes an HTML report with one section (module) per check: base quality per position, GC content, N content, duplication, overrepresented sequences and adapter content. Each module gets a ✅ pass, ⚠️ warn or ❌ fail mark.
+
+We will check the raw reads in `data/13681_1#18_1.fastq.gz` and `data/13681_1#18_2.fastq.gz` (read 1 and read 2 of one paired-end Illumina run). FastQC only writes into a folder that already exists, so make one first:
+
+```bash
+mkdir -p data/fastqc
+fastqc -t 2 -o data/fastqc data/13681_1#18_1.fastq.gz data/13681_1#18_2.fastq.gz
+```
+
+`-t 2` uses two CPU cores (one file each) and `-o` sets the output folder. This takes about a minute. Then list what was made:
+
+```bash
+ls data/fastqc
+```
+
+There is one `.html` report and one `.zip` file (the same results as text) per FASTQ file. Open the two HTML reports.
+
+> 📊 **Viewing the HTML report in the codespace.** There is no desktop web browser here, so start a small web server for the folder that holds the report:
+>
+> ```bash
+> python3 -m http.server 8000 --directory data/fastqc
+> ```
+>
+> A pop-up offers **Open in Browser**: click it. (Or open the **Ports** tab next to the Terminal and click the globe icon 🌐 beside port 8000.) When you have finished, click in the Terminal and press **Ctrl+C** to stop the web server.
+
+The page that opens lists the files in the folder: click a `.html` report to open it.
+
+> ⚠️ **Warn and fail are rules of thumb, not verdicts.** FastQC's thresholds were tuned for random human whole-genome libraries. Some marks are expected for other data, for example *Per base sequence content* for RNA-seq or *Sequence duplication* for amplicon data. Always ask whether a mark makes sense for your experiment.
+
+### Exercises
+
+__FQ1: How many reads are in each file, and how long are they? Why must the two numbers be the same?__
+
+__FQ2: Which quality encoding does FastQC report? (Hint: look at the Basic Statistics table, and remember the Phred slides)__
+
+__FQ3: Look at *Per base sequence quality*. How does quality change along the read? Is read 1 or read 2 better?__
+
+__FQ4: Which modules got a warning or a failure?__
+
+__FQ5: Look at *Overrepresented sequences* in each report. What are they, and are they a problem?__
+
+__FQ6: Would you trim or remove reads before aligning this data? Why?__
+
 ## Generating QC stats
 Now let's try this out! We will generate QC stats for two lanes of Illumina paired-end sequencing data from yeast. The reads have already been aligned to the [Saccromyces cerevisiae reference genome](ftp://ftp.ensembl.org/pub/current_fasta/saccharomyces_cerevisiae/dna) to produce the BAM file lane1.sorted.bam.
 

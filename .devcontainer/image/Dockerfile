@@ -25,7 +25,7 @@ RUN curl -fsSL "https://github.com/mamba-org/micromamba-releases/releases/downlo
       -o /usr/local/bin/micromamba \
  && chmod +x /usr/local/bin/micromamba \
  && micromamba install -y -n base -c conda-forge -c bioconda \
-      samtools=1.21 bcftools=1.21 htslib=1.21 bwa=0.7.18 picard=3.3.0 igv \
+      samtools=1.21 bcftools=1.21 htslib=1.21 bwa=0.7.18 picard=3.3.0 fastqc=0.12.1 igv \
       gnuplot python=3.12 \
  && micromamba clean -a -y \
  && echo 'export PATH=/opt/conda/bin:$PATH' > /etc/profile.d/conda-path.sh

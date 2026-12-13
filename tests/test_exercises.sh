@@ -10,12 +10,12 @@ step() { echo; echo "=== $*"; }
 step "Environment"
 whoami; echo "HOME=$HOME"
 [ "$HOME" = /home/manager ] || { echo "HOME should be /home/manager"; exit 1; }
-for t in samtools bcftools bwa picard plot-bamstats gnuplot igv python3 man less zless; do
+for t in samtools bcftools bwa picard fastqc plot-bamstats gnuplot igv python3 man less zless; do
   p=$(command -v "$t") || { echo "MISSING TOOL: $t"; exit 1; }
   printf '%-14s %s\n' "$t" "$p"
 done
 samtools --version | head -1; bcftools --version | head -1
-bwa 2>&1 | grep Version; picard MarkDuplicates --version 2>&1 | tail -1
+bwa 2>&1 | grep Version; picard MarkDuplicates --version 2>&1 | tail -1; fastqc --version
 
 step "Module 1: Unix"
 cd /home/manager/course_data/unix
@@ -45,6 +45,10 @@ bcftools view -H -r 20:24042765-24043073 data/1kg.bcf | cut -f1-5 | head -3
 bcftools query -l data/1kg.bcf | head -3
 bcftools query -f'%POS\t%REF\t%ALT\n' -s HG00131 data/1kg.bcf | head -3
 bcftools query -f'%CHROM\t%POS\n' -i 'AC[0]>2' data/1kg.bcf | head -3
+mkdir -p data/fastqc
+fastqc -t 2 -o data/fastqc data/13681_1#18_1.fastq.gz data/13681_1#18_2.fastq.gz
+test -s 'data/fastqc/13681_1#18_1_fastqc.html'
+test -s 'data/fastqc/13681_1#18_2_fastqc.html'
 samtools stats -F SECONDARY data/lane1.sorted.bam > data/lane1.sorted.bam.bchk
 plot-bamstats -p data/lane1-plots/ data/lane1.sorted.bam.bchk
 test -s data/lane1-plots/index.html

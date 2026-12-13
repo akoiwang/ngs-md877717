@@ -59,9 +59,10 @@ bcftools --help
 
 ```bash
 picard -h
+fastqc --version
 ```
 
-This should return the help message for samtools, bcftools and picard tools respectively.
+This should return the help message for samtools, bcftools and picard tools respectively, and the FastQC version number.
 
 To get started with the tutorial, go to the first section: [Data formats](01_formats.md)
 
