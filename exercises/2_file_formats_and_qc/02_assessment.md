@@ -9,7 +9,7 @@ QC is an important part of any analysis. In this section we are going to look at
 ## Base quality
 [Illumina sequencing](https://en.wikipedia.org/wiki/Illumina_dye_sequencing) technology relies on sequencing by synthesis. One of the most common problems with this is __dephasing__. For each sequencing cycle, there is a possibility that the replication machinery slips and either incorporates more than one nucleotide or perhaps misses to incorporate one at all. The more cycles that are run (i.e. the longer the read length gets), the greater the accumulation of these types of errors gets. This leads to a heterogeneous population in the cluster, and a decreased signal purity, which in turn reduces the precision of the base calling. The figure below shows an example of this.
 
-![Mean Base Quality](../../original_materials/data_formats/practical/Notebooks/img/base_qual.png)
+![Mean Base Quality](images/base_qual.png)
 
 Because of dephasing, it is possible to have high-quality data at the beginning of the read but really low-quality data towards the end of the read. In those cases you can decide to trim off the low-quality reads, for example using a tool called [Trimmomatic](http://www.usadellab.org/cms/?page=trimmomatic).
 
@@ -17,7 +17,7 @@ Because of dephasing, it is possible to have high-quality data at the beginning 
 
 The figures below shows an example of a good sequencing run (left) and a poor sequencing run (right).
 
-![Base quality](../../original_materials/data_formats/practical/Notebooks/img/base_qual_comparison.png)
+![Base quality](images/base_qual_comparison.png)
 
 ## Other base calling errors
 There are several different reasons for a base to be called incorrectly, as shown in the figure below. __Phasing noise__ and __signal decay__ is a result of the dephasing issue described above. 
@@ -26,39 +26,39 @@ __Boundary effects__ occur due to optical effects when the intensity is uneven a
 __Cross-talk__ occurs because the emission frequency spectra for each of the four base dyes partly overlap, creating uncertainty. 
 Finally, for previous sequencing cycle methods __T fluorophore accumulation__ was an issue, where incomplete removal of the dye coupled to thymine lead to an ambient accumulation the nucleotides, causing a false high Thymine trend.
 
-![Base Calling Errors](../../original_materials/data_formats/practical/Notebooks/img/base_calling_errors.jpg)
+![Base Calling Errors](images/base_calling_errors.jpg)
 
 _Base-calling for next-generation sequencing platforms_, doi: [10.1093/bib/bbq077](https://academic.oup.com/bib/article/12/5/489/268399)
 
 ## Mismatches per cycle
 Aligning reads to a high-quality reference genome can provide insight to the quality of a sequencing run by showing you the mismatches to the reference sequence. This can help you detect cycle-specific errors. Mismatches can occur due to two main causes, sequencing errors and differences between your sample and the reference genome, which is important to bear in mind when interpreting mismatch graphs. The figure below shows an example of a good run (left) and a bad one (right). In the graph on the left, the distribution of the number of mismatches is even between the cycles, which is what we would expect from a good run. However, in the graph on the right, two cycles stand out with a lot of mismatches compared to the other cycles.
 
-![Mismatches per cycle](../../original_materials/data_formats/practical/Notebooks/img/mismatch_per_cycle_comparison.png)
+![Mismatches per cycle](images/mismatch_per_cycle_comparison.png)
 
 ## GC content
 It is a good idea to compare the GC content of the reads against the expected distribution in a reference sequence. The GC content varies between species, so a shift in GC content like the one seen below could be an indication of sample contamination. In the left graph below, we can see that the GC content of the sample is about the same as for the reference, at ~38%. However, in the right graph, the GC content of the sample is closer to 55%, indicating that there is an issue with this sample. 
 
-![GC Content](../../original_materials/data_formats/practical/Notebooks/img/gc_bias.png)
+![GC Content](images/gc_bias.png)
 
 ## GC content by cycle
 Looking at the GC content per cycle can help detect if the adapter sequence was trimmed. For a random library, it is expected to be little to no difference between the different bases of a sequence run, so the lines in this plot should be parallel with each other like in the graph on the left below. In the graph on the right, the initial spikes are likely due to adapter sequences that have not been removed. 
 
-![GC content by cycle](../../original_materials/data_formats/practical/Notebooks/img/acgt_per_cycle_comparison.png)
+![GC content by cycle](images/acgt_per_cycle_comparison.png)
 
 ## Fragment size
 For paired-end sequencing the size of DNA fragments also matters. In the first of the examples below, the fragment size peaks around 440 bp. In the second however, there is also a peak at around 200 bp. This indicates that there was an issue with the fragment size selection during library prep.
 
-![Fragment size distribution](../../original_materials/data_formats/practical/Notebooks/img/fragment_size_comparison.png)
+![Fragment size distribution](images/fragment_size_comparison.png)
 
 ### Exercises
 __Q1: The figure below is from a 100bp paired-end sequencing. Can you spot any problems?__
 
-![Q1 Insert size distribution](../../original_materials/data_formats/practical/Notebooks/img/insert_size_quiz.png)
+![Q1 Insert size distribution](images/insert_size_quiz.png)
 
 ## Insertions/Deletions per cycle
 Sometimes, air bubbles occur in the flow cell, which can manifest as false indels. The spike in the right image provides an example of how this can look.
 
-![Indels per cycle](../../original_materials/data_formats/practical/Notebooks/img/indels_per_cycle_comparison.png)
+![Indels per cycle](images/indels_per_cycle_comparison.png)
 
 ## Generating QC stats
 Now let's try this out! We will generate QC stats for two lanes of Illumina paired-end sequencing data from yeast. The reads have already been aligned to the [Saccromyces cerevisiae reference genome](ftp://ftp.ensembl.org/pub/current_fasta/saccharomyces_cerevisiae/dna) to produce the BAM file lane1.sorted.bam.

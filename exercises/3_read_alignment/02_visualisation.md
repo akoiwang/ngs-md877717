@@ -22,7 +22,7 @@ igv &
 
 When you start IGV, it will open a main window. At the top of this window you have a toolbar and genome ruler for navigation. The largest area in the main window is the data viewer where your alignments, annotations and other data will be displayed. To do this, IGV uses horizontal rows called tracks. Finally, at the bottom, there is a sequence viewer which contains the base level information for your reference genome.
 
-![IGV - main window](../../original_materials/read_alignment/practical/Notebooks/images/igv-main-window.png "IGV - main window")
+![IGV - main window](images/igv-main-window.png "IGV - main window")
 
 ## Load the reference genome
 
@@ -30,9 +30,9 @@ IGV provides several genomes which can be selected with the "Genome drop-down bo
 
 **Go to ' _Genomes -> Load Genome From Server…_ ' and select "Mouse mm10". This is a synonym for GRCm38, which is the current mouse assembly (reference genome)** 
 
-![IGV - loading the mouse genome](../../original_materials/read_alignment/practical/Notebooks/images/load-mouse-ref.png "IGV - loading the mouse genome")
+![IGV - loading the mouse genome](images/load-mouse-ref.png "IGV - loading the mouse genome")
 
-![IGV - list of available genomes](../../original_materials/read_alignment/practical/Notebooks/images/mouse-ref-dialog.png "IGV - list of available genomes")
+![IGV - list of available genomes](images/mouse-ref-dialog.png "IGV - list of available genomes")
 
 ### IGV toolbar and genome ruler
 
@@ -51,13 +51,13 @@ There are several other buttons which can be used to control the visible portion
   * **Refresh** - refresh the display
   * **Zoom** - zooms in (+) / out (-) on a chromosome
 
-![IGV - toolbar and genome ruler](../../original_materials/read_alignment/practical/Notebooks/images/igv-toolbar.png "IGV - toolbar and genome ruler")
+![IGV - toolbar and genome ruler](images/igv-toolbar.png "IGV - toolbar and genome ruler")
 
 ### Sequence viewer
 
 The **sequence viewer** shows the genome at the single nucleotide level. You won't be able to see the sequence until you are zomed in. Let's try it, select the zooom in (+) option in the top right of the screeen. As you start to zoom in (+), you will see that each nucleotide is represented by a coloured bar (red=T, yellow=G, blue=C and green=A). This makes it easier to spot repetitive regions in the genome. Carry on zooming in (+) and you will see the individual nucleotides.
 
-![IGV - sequence viewer](../../original_materials/read_alignment/practical/Notebooks/images/igv-sequence-viewer.png "IGV - sequence viewer")
+![IGV - sequence viewer](images/igv-sequence-viewer.png "IGV - sequence viewer")
 
 ## Navigation in IGV
 
@@ -73,13 +73,13 @@ There are several ways to to zoom in and out to these views to look at specific 
 
 To get a view of the entire genome select the zoom to whole genome icon (house icon) found in the toolbar at the top of the IGV window. 
 
-![IGV - whole genome view](../../original_materials/read_alignment/practical/Notebooks/images/whole-genome-view.png "IGV - whole genome view")
+![IGV - whole genome view](images/whole-genome-view.png "IGV - whole genome view")
 
 ### Chromosome view
 
 To get a view of a specific chromosome select the chromosome from the chromosome drop down list in the toolbar of the IGV window.
 
-![IGV - chromosome view](../../original_materials/read_alignment/practical/Notebooks/images/chromosome-view.png "IGV - chromosome view")
+![IGV - chromosome view](images/chromosome-view.png "IGV - chromosome view")
 
 ### Region view
 
@@ -90,14 +90,14 @@ If you know the co-ordinates of the region you want to view, you can enter them 
 #### Select region
 If you don't know the specific co-ordinates of the region you want to look at, you can click and drag to select a region on the genome toolbar.
 
-![IGV - search region](../../original_materials/read_alignment/practical/Notebooks/images/igv-search-region.png "IGV - search region")
+![IGV - search region](images/igv-search-region.png "IGV - search region")
 
 _Note: the visible region of the chromosome is indicated by the red box on the genome ruler._
 
 ### Zooming in and out
 You can zoom in and out from each view by using the "+" and "-" buttons on the zoom control at the right-hand side of the toolbar. This will also work with the "+" and "-" keys on your keyboard.
 
-![IGV - zoom in/out](../../original_materials/read_alignment/practical/Notebooks/images/igv-zoom-in-out.png "IGV - zoom in/out")
+![IGV - zoom in/out](images/igv-zoom-in-out.png "IGV - zoom in/out")
 
 ## Load the alignment
 
@@ -105,9 +105,9 @@ IGV can be used to visualise many different types of data, including read alignm
 
 **Go to ' _File -> Load from File…_ '. Select the "md5638.markdup.bam" BAM file that you created in the previous section and click ' _Open_ '.**
 
-![IGV - loading alignment from file](../../original_materials/read_alignment/practical/Notebooks/images/igv-load-alignment-1.png "IGV - loading alignment from file")
+![IGV - loading alignment from file](images/igv-load-alignment-1.png "IGV - loading alignment from file")
 
-![IGV - loading alignment from file](../../original_materials/read_alignment/practical/Notebooks/images/igv-load-alignment-2.png "IGV - loading alignment from file")
+![IGV - loading alignment from file](images/igv-load-alignment-2.png "IGV - loading alignment from file")
 
 **Note:** BAM files and their corresponding index files must be in the same directory for IGV to load them properly.
 
@@ -120,7 +120,7 @@ For the total number of visible tracks, see the bottom left of main window.
 
 At the genome level view, there will be no coverage plot or read alignments visible. At the chromosome level view, there are two messages displayed: Zoom in to see coverage/alignments. Finally, once you have zoomed in (+) you will see a density plot in the coverage track and your read alignments.
 
-![IGV - alignment views](../../original_materials/read_alignment/practical/Notebooks/images/igv-alignment-views.png "IGV - alignment views")
+![IGV - alignment views](images/igv-alignment-views.png "IGV - alignment views")
 
 ## Visualising alignments
 
@@ -128,7 +128,7 @@ At the genome level view, there will be no coverage plot or read alignments visi
 
 When zoomed in to view a region, you can get alignment information for each position in the genome by hovering over the coverage track. This will open a yellow box which tells you the total number of reads mapped at that position, a breakdown of the mapped nucleotide frequencies and the number of reads mapping in a forward/reverse orientation. In the example shown below, 95 reads mapped, 50 forward and 45 reverse, all of which called A at position 202,768 on chromosome PccAS_05_v3. This is just an example for illustrative purposes, please do not try to look at this position in IGV here.
 
-![IGV - coverage information](../../original_materials/read_alignment/practical/Notebooks/images/igv-coverage-stats.png "IGV - coverage information")
+![IGV - coverage information](images/igv-coverage-stats.png "IGV - coverage information")
 
 ### Viewing individual read alignment information
 
@@ -138,7 +138,7 @@ Read are represented by grey or transparent/white bars which are stacked togethe
 
 Mismatches occur where the nucleotide in the aligned read is not the same as the nucleotide in that position on the reference genome. A mismatch is indicated by a coloured bar at the relevant position on the read. The colour of the bar represents the mismatched base in the read (red=T, yellow=G, blue=C and green=A).
 
-![IGV - mismatch](../../original_materials/read_alignment/practical/Notebooks/images/igv-mismatch.png "IGV - mismatch")
+![IGV - mismatch](images/igv-mismatch.png "IGV - mismatch")
 
 ## IGV configuration
 
@@ -146,23 +146,23 @@ Follow the instructions that follow to set up your IGV view:
 
 **Select the little yellow “speech bubble” icon in the toolbar and set the option to "Show Details on Click" (or you will go mad, I promise!).**
 
-![IGV Set popups on click only](../../original_materials/read_alignment/practical/Notebooks/images/igv-set-popup-on-click.png "IGV - Set popups on click only")
+![IGV Set popups on click only](images/igv-set-popup-on-click.png "IGV - Set popups on click only")
 
 **Zoom in so you can see sequence reads and go to region chr7:87480000-87485000 using the navigation bar at the top.**
 
-![IGV - View of region of chromosome 7](../../original_materials/read_alignment/practical/Notebooks/images/igv-chr7-zoomed-view.png "IGV - View of region of chromosome 7")
+![IGV - View of region of chromosome 7](images/igv-chr7-zoomed-view.png "IGV - View of region of chromosome 7")
 
 **Control-click or right-click in the data view window. Choose sort alignments by insert size, then choose colour alignments by insert size and finally choose “View as pairs”.**
 
 **Go to ' _View -> Preferences..._ ' select the ' _Alignments_ ' tab and ensure the "Show soft-clipped bases" option is ticked. This colour highlighting emphasises soft-clips on the read itself.** 
 
-![IGV - Configuring the view](../../original_materials/read_alignment/practical/Notebooks/images/igv-configure-soft-clip-1.png "Configuring IGV view")
+![IGV - Configuring the view](images/igv-configure-soft-clip-1.png "Configuring IGV view")
 
-![IGV - Configuring the view](../../original_materials/read_alignment/practical/Notebooks/images/igv-configure-soft-clip-2.png)
+![IGV - Configuring the view](images/igv-configure-soft-clip-2.png)
 
 Your IGV session should look similar to:
 
-![IGV](../../original_materials/read_alignment/practical/Notebooks/images/igv-final-view.png)
+![IGV](images/igv-final-view.png)
 
 ## Exercises
 1. Go to chromosome chr7, positions 87,483,625-87,484,330 using the navigation bar across the top. Take in the glorious view of a genome pileup. Stop and smell the roses! Click on stuff! Scroll around, zoom in and out a bit!

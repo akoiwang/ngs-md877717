@@ -2,6 +2,11 @@
 """Build the read-only student exercise pages in exercises/ from the
 original CC BY 4.0 notebooks in original_materials/*/practical/Notebooks/.
 
+original_materials/ (notebooks, answers, PDFs) is NOT part of the public
+repository. It is kept locally, by default in ../ngs-md877717-instructor/
+next to this repository; set NGS_ORIGINALS to use another location.
+Images used by the pages are copied into exercises/<module>/images/.
+
 The practice data that students work on lives in course_data/ (copied to
 /home/manager/course_data in the codespace). For the Unix module it was
 moved up from unix/practical/Notebooks/ to unix/, so the paths below are
@@ -14,6 +19,7 @@ what differs from the originals.
 Run from the repository root:  python3 tools/build_exercises.py
 """
 import json
+import os
 import re
 import shutil
 import sys
@@ -21,6 +27,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "exercises"
+ORIGINALS = Path(os.environ.get(
+    "NGS_ORIGINALS", ROOT.parent / "ngs-md877717-instructor" / "original_materials"))
 
 # (output folder, course_data module, title, [notebook pages in order])
 MODULES = [
@@ -159,11 +167,15 @@ def out_name(i, page):
 
 
 def convert(folder, module, title, pages):
-    nb_dir = ROOT / "original_materials" / module / "practical" / "Notebooks"
+    nb_dir = ORIGINALS / module / "practical" / "Notebooks"
     names = {p: out_name(i, p) for i, p in enumerate(pages)}
-    img_prefix = f"../../original_materials/{module}/practical/Notebooks/"
-    (OUT / folder).mkdir(parents=True, exist_ok=True)
+    (OUT / folder / "images").mkdir(parents=True, exist_ok=True)
     problems = []
+
+    def copy_image(m):
+        src = m.group(1) or m.group(2)
+        shutil.copy2(nb_dir / src, OUT / folder / "images" / Path(src).name)
+        return "images/" + Path(src).name
 
     for i, page in enumerate(pages):
         cells = json.load(open(nb_dir / f"{page}.ipynb"))["cells"]
@@ -186,7 +198,7 @@ def convert(folder, module, title, pages):
             if c["cell_type"] == "code":
                 parts.append(f"```bash\n{src}\n```")
             else:
-                src = IMG_RE.sub(lambda m: img_prefix + (m.group(1) or m.group(2)), src)
+                src = IMG_RE.sub(copy_image, src)
 
                 def relink(m):
                     target = m.group(2)
@@ -216,6 +228,8 @@ def convert(folder, module, title, pages):
 
 
 def main():
+    if not ORIGINALS.is_dir():
+        sys.exit(f"Original materials not found at {ORIGINALS}. Set NGS_ORIGINALS.")
     for folder, *_ in MODULES:
         shutil.rmtree(OUT / folder, ignore_errors=True)
     problems = []

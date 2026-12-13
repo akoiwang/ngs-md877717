@@ -90,27 +90,27 @@ More modules may be added later. The background lectures for these topics are on
 
 ## For instructors
 
-- **Repository layout.** `course_data/` holds only the practice data students work on; it is copied to `/home/manager/course_data` in the codespace, where the user is `manager`. `original_materials/` holds everything else from the original courses (notebooks, answers, PDFs, licences) and is hidden from students. `exercises/` holds the student pages, which open as read-only Markdown previews on the left, with the Terminal on the right.
-- **Exercise pages** in `exercises/` are generated from the original notebooks by `tools/build_exercises.py`. Every change from the originals is listed in that script. After editing it, run `python3 tools/build_exercises.py`. `exercises/START_HERE.md` is written by hand.
-- **Answers** are not linked from the student pages. They are in `original_materials/`, e.g. `unix/practical/Notebooks/Answers.ipynb` and `advanced_bash/exercise_scripts/`, `data_formats/practical/Notebooks/*-answers.ipynb`, and `read_alignment/practical/Notebooks/solutions.ipynb`. Some Unix answers (file counts) may differ slightly because the folders were reorganised.
+- **Repository layout.** `course_data/` holds only the practice data students work on; it is copied to `/home/manager/course_data` in the codespace, where the user is `manager`. `exercises/` holds the student pages (with their images), which open as read-only Markdown previews on the left, with the Terminal on the right.
+- **Exercise pages** are generated from the original notebooks by `tools/build_exercises.py`. Every change from the originals is listed in that script. The notebooks and answers are **not** in this repository: keep them locally in `../ngs-md877717-instructor/original_materials/` (or set `NGS_ORIGINALS`), then run `python3 tools/build_exercises.py`. `exercises/START_HERE.md` is written by hand.
+- **Answers** are deliberately not in this repository. The original notebooks with answers are also available from the WTAC-NGS repositories linked below.
 - **Environment.** `.devcontainer/image/` defines the image (Bioconda tools plus a browser-based desktop for IGV). `.github/workflows/build-and-test.yml` builds it, runs `tests/test_exercises.sh` inside it and publishes it to `ghcr.io/akoiwang/ngs-md877717`. `.devcontainer/devcontainer.json` is what students get.
 - **Not included:** the Kraken contamination section of the data formats module (it needs a 4 GB database).
 
 ## Credits and licence
 
-The material in `course_data/` and `original_materials/` comes from the Wellcome Connecting Science / Wellcome Sanger Institute NGS course materials. The original repositories are:
+The material in `course_data/` and `exercises/` comes from the Wellcome Connecting Science / Wellcome Sanger Institute NGS course materials. The original repositories are:
 
 - Introduction to Linux: https://github.com/WTAC-NGS/unix (© 2020 Jacqueline A. Keane)
 - File formats and QC: https://github.com/WTAC-NGS/data_formats (© 2016–2020 Genome Research Ltd.)
 - Read alignment: https://github.com/WTAC-NGS/read_alignment (© 2020 Thomas Keane, Vivek Iyer, Jacqueline A. Keane)
 
-These materials are licensed under the [Creative Commons Attribution 4.0 International licence (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). Each module's original `LICENSE` file is kept in `original_materials/<module>/`.
+These materials are licensed under the [Creative Commons Attribution 4.0 International licence (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). Each module's original `LICENSE` file is kept in `licenses/`.
 
 ### Changes from the originals
 
 - Copied from the original repositories at these commits:
   `unix` `fedeac6`, `data_formats` `f875687`, `read_alignment` `21456e2`.
 - Git history, the `lecture/` slide folders and macOS `.DS_Store` files were removed to keep the repository small. The slides are still available in the original repositories.
-- The practice data was separated from the rest of the material: data moved to `course_data/`, everything else to `original_materials/`. For the Unix module, the exercise folders were moved up from `unix/practical/Notebooks/` to `unix/`, the example scripts were moved up from `advanced_bash/scripts/` to `advanced_bash/` and made executable, the answer scripts were left in `original_materials/`, and `basic/directory_structure.png` was redrawn to show the new layout.
+- Only the practice data (`course_data/`) and the images used by the exercise pages are included. The original notebooks, answers and PDFs are not. For the Unix module, the exercise folders were moved up from `unix/practical/Notebooks/` to `unix/`, the example scripts were moved up from `advanced_bash/scripts/` to `advanced_bash/` and made executable, and `basic/directory_structure.png` was redrawn to show the new layout.
 - In `data_formats/data/`, the `lane1/` and `60A_Sc_DBVPG6044/` folders were removed. They held uncompressed FASTQ files that the exercises do not use.
 - The exercise notebooks were converted to read-only pages in `exercises/`, adapted for GitHub Codespaces. Paths were made consistent with `/home/manager/course_data`, typos were fixed (`Stypi.gff`, `bash_scripts/exercise_3.gff`), `gedit` was replaced by the built-in editor, instructions for viewing HTML reports and running IGV in the browser were added, and the Picard `FastqToSam` command was changed to the current option syntax. The full list is in `tools/build_exercises.py`.
