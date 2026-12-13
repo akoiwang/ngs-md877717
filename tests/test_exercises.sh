@@ -2,7 +2,9 @@
 # Runs key commands from each module inside the course image, exactly as
 # students type them. Used by .github/workflows/build-and-test.yml after
 # .devcontainer/setup.sh has copied the data to ~/course_data.
-set -euo pipefail
+# No pipefail: `cmd | head` and `bwa` (help exits 1) are expected in the
+# exercises. Key outputs are checked with `test -s` instead.
+set -eu
 step() { echo; echo "=== $*"; }
 
 step "Environment"
@@ -30,6 +32,7 @@ samtools view -H data/NA20538.bam | head -3
 samtools view data/NA20538.bam | head -n 1 | cut -f1-6
 samtools sort -o data/NA20538_sorted.bam data/NA20538.bam
 samtools index data/NA20538_sorted.bam
+test -s data/NA20538_sorted.bam.bai
 bcftools index -f data/1kg.bcf
 bcftools view -H -r 20:24042765-24043073 data/1kg.bcf | cut -f1-5 | head -3
 bcftools query -l data/1kg.bcf | head -3
@@ -48,6 +51,7 @@ samtools collate data/yeast.cram data/yeast.collated
 samtools fastq -1 data/yeast.collated_1.fastq -2 data/yeast.collated_2.fastq data/yeast.collated.bam
 bcftools view -O z -o data/1kg.vcf.gz data/1kg.bcf
 bcftools view -O b -o data/1kg_2.bcf data/1kg.vcf.gz
+test -s data/1kg_2.bcf && test -s data/yeast.collated_1.fastq && samtools quickcheck data/yeast.cram
 
 step "Module 3: Read alignment (yeast workflow, lane 2)"
 cd /home/manager/course_data/read_alignment/data/Exercise2/60A_Sc_DBVPG6044/library1
@@ -55,6 +59,8 @@ bwa index ../../../ref/Saccharomyces_cerevisiae.R64-1-1.dna.toplevel.fa.gz
 cd lane2
 bwa mem -M -R '@RG\tID:lane2\tSM:60A_Sc_DBVPG6044' ../../../../ref/Saccharomyces_cerevisiae.R64-1-1.dna.toplevel.fa.gz s_7_1.fastq.gz s_7_2.fastq.gz \
   | samtools view -bS - | samtools sort -T temp -O bam -o lane2.sorted.bam -
+samtools quickcheck lane2.sorted.bam
+[ "$(samtools view -c -F 4 lane2.sorted.bam)" -gt 1000 ] || { echo "too few mapped reads"; exit 1; }
 samtools index lane2.sorted.bam
 samtools stats lane2.sorted.bam > lane2.stats.txt
 plot-bamstats -p plot/ lane2.stats.txt
