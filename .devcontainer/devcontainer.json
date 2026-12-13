@@ -1,0 +1,47 @@
+{
+  // What students get when they open this repository in GitHub Codespaces.
+  // The image (tools, manager user, IGV desktop) is built from .devcontainer/image/.
+  "name": "NGS course",
+  "image": "ghcr.io/akoiwang/ngs-md877717:latest",
+  "remoteUser": "manager",
+  "hostRequirements": { "cpus": 2, "memory": "8gb", "storage": "32gb" },
+
+  // Copies the course data to /home/manager/course_data.
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+
+  "forwardPorts": [6080],
+  "portsAttributes": {
+    "6080": { "label": "IGV desktop", "onAutoForward": "silent" },
+    "8000": { "label": "HTML report", "onAutoForward": "notify" }
+  },
+
+  "customizations": {
+    "codespaces": {
+      "openFiles": ["exercises/START_HERE.md"]
+    },
+    "vscode": {
+      "settings": {
+        // Instructions open as read-only pages (no Run buttons).
+        "workbench.editorAssociations": { "*.md": "vscode.markdown.preview.editor" },
+        // Terminal on the right, beside the instructions.
+        "workbench.panel.defaultLocation": "right",
+        "workbench.panel.opensMaximized": "never",
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "terminal.integrated.cwd": "/home/manager",
+        "terminal.integrated.fontSize": 14,
+        "markdown.preview.fontSize": 15,
+        // Show students only the exercises in the file explorer.
+        "files.exclude": {
+          "course_data": true,
+          "tools": true,
+          "tests": true,
+          ".github": true,
+          ".devcontainer": true,
+          ".gitignore": true
+        },
+        "workbench.startupEditor": "none",
+        "workbench.tips.enabled": false
+      }
+    }
+  }
+}

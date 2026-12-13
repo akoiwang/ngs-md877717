@@ -1,0 +1,65 @@
+#!/usr/bin/env bash
+# Runs key commands from each module inside the course image, exactly as
+# students type them. Used by .github/workflows/build-and-test.yml after
+# .devcontainer/setup.sh has copied the data to ~/course_data.
+set -euo pipefail
+step() { echo; echo "=== $*"; }
+
+step "Environment"
+whoami; echo "HOME=$HOME"
+[ "$HOME" = /home/manager ] || { echo "HOME should be /home/manager"; exit 1; }
+for t in samtools bcftools bwa picard plot-bamstats gnuplot igv python3 man less zless; do
+  p=$(command -v "$t") || { echo "MISSING TOOL: $t"; exit 1; }
+  printf '%-14s %s\n' "$t" "$p"
+done
+samtools --version | head -1; bcftools --version | head -1
+bwa 2>&1 | grep Version; picard MarkDuplicates --version 2>&1 | tail -1
+
+step "Module 1: Unix"
+cd /home/manager/course_data/unix/practical/Notebooks
+ls /home/manager/course_data/unix/practical/Notebooks/index.ipynb
+cd basic/Styphi && ls Styphi.fa Styphi.gff Styphi.noseq.gff && cd ../..
+[ "$(find . -name '*.gff' | wc -l)" -gt 0 ]
+cd grep && grep -c '>' sequences.fasta && cd ..
+cd awk && awk -F"\t" '$3=="gene"' genes.gff | wc -l && cd ..
+man -P cat grep | head -3
+
+step "Module 2: File formats and QC"
+cd ~/course_data/data_formats/
+samtools view -H data/NA20538.bam | head -3
+samtools view data/NA20538.bam | head -n 1 | cut -f1-6
+samtools sort -o data/NA20538_sorted.bam data/NA20538.bam
+samtools index data/NA20538_sorted.bam
+bcftools index -f data/1kg.bcf
+bcftools view -H -r 20:24042765-24043073 data/1kg.bcf | cut -f1-5 | head -3
+bcftools query -l data/1kg.bcf | head -3
+bcftools query -f'%POS\t%REF\t%ALT\n' -s HG00131 data/1kg.bcf | head -3
+bcftools query -f'%CHROM\t%POS\n' -i 'AC[0]>2' data/1kg.bcf | head -3
+samtools stats -F SECONDARY data/lane1.sorted.bam > data/lane1.sorted.bam.bchk
+plot-bamstats -p data/lane1-plots/ data/lane1.sorted.bam.bchk
+test -s data/lane1-plots/index.html
+samtools view -h data/NA20538.bam > data/NA20538.sam
+samtools view -b data/NA20538.sam > data/NA20538_2.bam
+samtools view -C -T data/Saccharomyces_cerevisiae.EF4.68.dna.toplevel.fa -o data/yeast.cram data/yeast.bam
+samtools view -b -T data/Saccharomyces_cerevisiae.EF4.68.dna.toplevel.fa -o data/yeast.bam data/yeast.cram
+picard FastqToSam -F1 data/13681_1#18_1.fastq.gz -F2 data/13681_1#18_2.fastq.gz -O data/13681_1#18.sam -SM 13681_1#18
+test -s 'data/13681_1#18.sam'
+samtools collate data/yeast.cram data/yeast.collated
+samtools fastq -1 data/yeast.collated_1.fastq -2 data/yeast.collated_2.fastq data/yeast.collated.bam
+bcftools view -O z -o data/1kg.vcf.gz data/1kg.bcf
+bcftools view -O b -o data/1kg_2.bcf data/1kg.vcf.gz
+
+step "Module 3: Read alignment (yeast workflow, lane 2)"
+cd /home/manager/course_data/read_alignment/data/Exercise2/60A_Sc_DBVPG6044/library1
+bwa index ../../../ref/Saccharomyces_cerevisiae.R64-1-1.dna.toplevel.fa.gz
+cd lane2
+bwa mem -M -R '@RG\tID:lane2\tSM:60A_Sc_DBVPG6044' ../../../../ref/Saccharomyces_cerevisiae.R64-1-1.dna.toplevel.fa.gz s_7_1.fastq.gz s_7_2.fastq.gz \
+  | samtools view -bS - | samtools sort -T temp -O bam -o lane2.sorted.bam -
+samtools index lane2.sorted.bam
+samtools stats lane2.sorted.bam > lane2.stats.txt
+plot-bamstats -p plot/ lane2.stats.txt
+picard MarkDuplicates -I lane2.sorted.bam -O lane2.markdup.bam -M lane2.markdup.metrics.txt
+samtools index lane2.markdup.bam
+test -s lane2.markdup.bam.bai
+
+step "All exercise checks passed"

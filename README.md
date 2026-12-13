@@ -1,16 +1,34 @@
-# ngs-md877717: course data and computing environment
+# ngs-md877717: NGS course practicals
 
-This repository holds the **data files** and the **computing environment** for the practical sessions of our NGS / genome sequence analysis course. The exercises themselves are on the Genome Sequence Analysis Course website:
+This repository holds the **data**, the **exercise instructions** and a ready-to-use **computing environment** for the practical sessions of our NGS / genome sequence analysis course.
 
-**https://wcscourses.github.io/Genome-Sequence-Analysis-Standardised-Resources/**
+## For students
 
-| Module | Manual and exercises | Data in this repo |
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/akoiwang/ngs-md877717?quickstart=1)
+
+1. Sign in to GitHub. A free account is enough.
+2. Click the **Open in GitHub Codespaces** button above, then **Create codespace**. The first start takes a few minutes.
+3. The instructions open on the left and a Terminal on the right. Type the commands into the Terminal.
+
+Nothing needs to be installed on your computer. You only need a web browser (Chrome, Edge or Firefox).
+
+## Modules
+
+| Module | Instructions | Data |
 |---|---|---|
-| Introduction to Linux | [Module 0](https://wcscourses.github.io/Genome-Sequence-Analysis-Standardised-Resources/course_modules/Introduction-to-linux/module0_manual.html) | `course_data/unix/` |
-| File formats and QC | [Module 1](https://wcscourses.github.io/Genome-Sequence-Analysis-Standardised-Resources/course_modules/Module1/module1_manual.html) | `course_data/data_formats/` |
-| Read alignment | [Module 2](https://wcscourses.github.io/Genome-Sequence-Analysis-Standardised-Resources/course_modules/Module2/module2_manual.html) | `course_data/read_alignment/` |
+| 1. Unix crash course | `exercises/1_unix/` | `course_data/unix/` |
+| 2. File formats and QC | `exercises/2_file_formats_and_qc/` | `course_data/data_formats/` |
+| 3. Read alignment | `exercises/3_read_alignment/` | `course_data/read_alignment/` |
 
-More modules may be added later.
+More modules may be added later. The background lectures for these topics are on the [Genome Sequence Analysis Course website](https://wcscourses.github.io/Genome-Sequence-Analysis-Standardised-Resources/).
+
+## For instructors
+
+- **Codespace layout.** The codespace runs as user `manager`, with the data copied to `/home/manager/course_data`, so the paths in the original course material are real paths. The exercise pages open as read-only Markdown previews on the left, with the Terminal on the right.
+- **Exercise pages** in `exercises/` are generated from the original notebooks by `tools/build_exercises.py`. Every change from the originals is listed in that script. After editing it, run `python3 tools/build_exercises.py`. `exercises/START_HERE.md` is written by hand.
+- **Answers** are not linked from the student pages. They are in the original notebooks, e.g. `course_data/data_formats/practical/Notebooks/*-answers.ipynb` and `course_data/read_alignment/practical/Notebooks/solutions.ipynb`.
+- **Environment.** `.devcontainer/image/` defines the image (Bioconda tools plus a browser-based desktop for IGV). `.github/workflows/build-and-test.yml` builds it, runs `tests/test_exercises.sh` inside it and publishes it to `ghcr.io/akoiwang/ngs-md877717`. `.devcontainer/devcontainer.json` is what students get.
+- **Not included:** the Kraken contamination section of the data formats module (it needs a 4 GB database).
 
 ## Credits and licence
 
@@ -28,4 +46,4 @@ These materials are licensed under the [Creative Commons Attribution 4.0 Interna
   `unix` `fedeac6`, `data_formats` `f875687`, `read_alignment` `21456e2`.
 - Git history, the `lecture/` slide folders and macOS `.DS_Store` files were removed to keep the repository small. The slides are still available in the original repositories.
 - In `data_formats/data/`, the `lane1/` and `60A_Sc_DBVPG6044/` folders were removed. They held uncompressed FASTQ files that the exercises do not use.
-- A GitHub Codespaces setup is being added so students can run the exercises in a browser without installing anything.
+- The exercise notebooks were converted to read-only pages in `exercises/`, adapted for GitHub Codespaces. Paths were made consistent with `/home/manager/course_data`, typos were fixed (`Stypi.gff`, `bash_scripts/exercise_3.gff`), `gedit` was replaced by the built-in editor, instructions for viewing HTML reports and running IGV in the browser were added, and the Picard `FastqToSam` command was changed to the current option syntax. The full list is in `tools/build_exercises.py`.

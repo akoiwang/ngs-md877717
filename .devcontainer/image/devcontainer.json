@@ -1,0 +1,15 @@
+{
+  // Build configuration for the course image. Students do not use this file:
+  // GitHub Actions builds it, tests it and publishes the image that
+  // ../devcontainer.json points to.
+  "name": "NGS course image",
+  "build": { "dockerfile": "Dockerfile" },
+  "remoteUser": "manager",
+  "features": {
+    // A virtual desktop in the browser (noVNC on port 6080) for IGV.
+    "ghcr.io/devcontainers/features/desktop-lite:1": {
+      "password": "noPassword",
+      "webPort": "6080"
+    }
+  }
+}
