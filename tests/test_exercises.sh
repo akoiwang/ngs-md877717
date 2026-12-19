@@ -79,4 +79,27 @@ picard MarkDuplicates -I lane2.sorted.bam -O lane2.markdup.bam -M lane2.markdup.
 samtools index lane2.markdup.bam
 test -s lane2.markdup.bam.bai
 
+step "Module 4: Variant calling (mouse chr19, A/J and NZO)"
+cd ~/course_data/variant_calling/data
+ls A_J.bam NZO.bam GRCm38_68.19.fa Mus_musculus.part.gff3.gz
+samtools mpileup -f GRCm38_68.19.fa A_J.bam | awk '$2==10001994' | cut -f1-4
+bcftools mpileup -a ? 2>&1 | head -3
+bcftools mpileup -a AD -f GRCm38_68.19.fa A_J.bam -Ou | bcftools call -mv -o out.vcf
+grep -v '^#' out.vcf | awk '$2==10001994' | cut -f1-6
+[ "$(grep -vc '^#' out.vcf)" -gt 2000 ] || { echo "too few variants called"; exit 1; }
+bcftools query -f'%POS %QUAL [%GT %AD] %REF %ALT\n' -i'QUAL>=30 && type="snp"' out.vcf | head -3
+bcftools stats -i'QUAL>=30 && AD[*:1]>=25' out.vcf | grep TSTV | cut -f5
+bcftools filter -s LowQual -i'QUAL>=30 && AD[*:1]>=25' -g8 -G10 out.vcf -o out.flt.vcf
+bcftools norm -f GRCm38_68.19.fa out.flt.vcf -o out.flt.norm.vcf
+bcftools mpileup -a AD -f GRCm38_68.19.fa *.bam -Ou | bcftools call -mv -Ob -o multi.bcf
+bcftools index multi.bcf
+bcftools filter -s LowQual -i'QUAL>=30 && AD[*:1]>=25' -g8 -G10 multi.bcf -Ob -o multi.filt.bcf
+bcftools index multi.filt.bcf
+[ "$(bcftools query -l multi.filt.bcf | wc -l)" -eq 2 ] || { echo "multi.filt.bcf should have 2 samples"; exit 1; }
+bcftools view -H -r 19:10001946 multi.filt.bcf | cut -f1-7
+samtools index A_J.bam && test -s A_J.bam.bai
+bcftools view -i 'FILTER="PASS"' multi.filt.bcf | bcftools csq -p m -f GRCm38_68.19.fa -g Mus_musculus.part.gff3.gz -Ob -o multi.filt.annot.bcf
+bcftools index multi.filt.annot.bcf
+bcftools query -f '%BCSQ\n' -r 19:10088937 multi.filt.annot.bcf | grep missense
+
 step "All exercise checks passed"

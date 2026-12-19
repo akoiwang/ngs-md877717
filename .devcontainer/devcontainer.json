@@ -8,6 +8,8 @@
 
   // Copies the course data to /home/manager/course_data.
   "postCreateCommand": "bash .devcontainer/setup.sh",
+  // On every start: pull new exercises/data from GitHub, copy new modules.
+  "postStartCommand": "bash .devcontainer/update.sh",
 
   "forwardPorts": [6080],
   "portsAttributes": {

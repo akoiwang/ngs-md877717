@@ -25,6 +25,7 @@ The Terminal should print `/home/manager`, your home directory. The course data 
 1. [Unix crash course](1_unix/00_introduction.md)
 2. [File formats and QC](2_file_formats_and_qc/00_introduction.md)
 3. [Read alignment](3_read_alignment/00_introduction.md)
+4. [Variant calling](4_variant_calling/00_introduction.md)
 
 Each page has **Previous**, **Contents** and **Next** links at the bottom.
 
@@ -35,6 +36,16 @@ Each page has **Previous**, **Contents** and **Next** links at the bottom.
 - **Lost this page?** Open the file explorer (the top icon on the far left) and click a page in the `exercises` folder.
 - **Opening a text file in the editor:** type `code` followed by the file name, for example `code hello.sh`.
 - **HTML reports and IGV.** Some exercises ask you to open an HTML report in a web browser or to start IGV. The exercise pages explain how to do this in the codespace.
+
+## New modules
+
+When a new module is added, your codespace picks it up by itself the next time it starts. If a module listed above is missing from the left or from `~/course_data`, type this into the Terminal:
+
+```bash
+bash /workspaces/ngs-md877717/.devcontainer/update.sh
+```
+
+It downloads the new pages and data. Your own files are not changed. If the **Explorer** still shows the old list, reload the browser tab.
 
 ## When you finish
 

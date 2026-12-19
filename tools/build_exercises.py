@@ -39,6 +39,9 @@ MODULES = [
      ["index", "formats", "assessment", "conversion"]),
     ("3_read_alignment", "read_alignment", "Read alignment",
      ["index", "alignment", "visualisation", "workflows"]),
+    ("4_variant_calling", "variant_calling", "Variant calling",
+     ["index", "variant-calling", "filtering", "multi-sample-calling",
+      "visualisation", "annotation"]),
 ]
 
 BANNER = (
@@ -184,6 +187,31 @@ FIXES = {
         ("Start IGV by typing:", "Start IGV by typing:" + IGV_NOTE),
         (" You can find a copy of this tutorial in your manual.", ""),
     ],
+    ("variant_calling", "index"): [
+        ("The final command should launch the genome viewer IGV.",
+         "The final command should launch the genome viewer IGV." + IGV_NOTE),
+    ],
+    ("variant_calling", "variant-calling"): [
+        ("call varants against", "call variants against"),
+    ],
+    ("variant_calling", "visualisation"): [
+        ("Start IGV by typing:", "Start IGV by typing:" + IGV_NOTE),
+        ('Open the mouse reference genome"', "Open the mouse reference genome."),
+        # IGV needs a .bai index next to the BAM; the original practical never makes one.
+        ("Load the alignment file for the sample A_J (A_J.bam).",
+         "IGV needs an index file (`A_J.bam.bai`) next to the BAM file. Make it first by "
+         "typing this in the Terminal:\n\n"
+         "```bash\nsamtools index A_J.bam\n```\n\n"
+         "Then load the alignment file for the sample A_J (A_J.bam)."),
+        ("Select the \"A_J.bam\" BAM file that you created in the previous section",
+         "Go to `/home/manager/course_data/variant_calling/data`, select the \"A_J.bam\" BAM file"),
+        # The BAM and BCF name the chromosome "19", not "chr19".
+        ("bcftools view -H -r chr19:10001946 multi.filt.bcf",
+         "bcftools view -H -r 19:10001946 multi.filt.bcf"),
+    ],
+    ("variant_calling", "annotation"): [
+        (" For the answers to the exercises in this tutorial please visit [answers](answers.ipynb).", ""),
+    ],
     ("read_alignment", "workflows"): [
         ("In a web browser open the file called plots.html to view the QC information.",
          "Open the file `plot/index.html` to view the QC information." + html_report_note("plot")),
@@ -194,6 +222,8 @@ FIXES = {
 # Whole code cells to replace: {(module, page): {old_cell: new_cell}}
 CODE_CELL_FIXES = {
     ("read_alignment", "index"): {"igv": "igv &"},
+    ("variant_calling", "index"): {"igv": "igv &"},
+    ("variant_calling", "visualisation"): {"igv": "igv &"},
     # Added for MD877717: FastQC is part of the QC section.
     ("data_formats", "index"): {"picard -h": "picard -h\nfastqc --version"},
     # The example scripts are not on the PATH, so run them from the current directory.

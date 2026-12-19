@@ -1,0 +1,67 @@
+> ⌨️ **Type every command into the Terminal on the right.**
+> This page is a guide to read, not a notebook: nothing on it can be run, and there are no Run buttons like in Colab.
+> Commands are shown in grey boxes. Typing them yourself is the best way to learn.
+
+# Variant visualisation
+
+It is often useful to visually inspect a SNP or indel of interest in order to assess the quality of the variant and interpret the genomic context of the variant. We can use the IGV tool to view some of the variant positions from the VCF file. 
+
+Start IGV by typing:
+
+> 🖥️ **IGV in the codespace.** IGV is a desktop program, so here it opens on a **virtual desktop** in another browser tab. After typing the command, open the **Ports** tab next to the Terminal, find **IGV desktop (6080)**, click the globe icon 🌐, then click **Connect**. IGV can take up to a minute to appear. To find your files in IGV's *Open* dialogs, go to `/home/manager/course_data/`.
+
+
+
+```bash
+igv &
+```
+
+## Load the reference genome
+
+Open the mouse reference genome.
+
+**Go to ' _Genomes -> Load Genome From Server…_ ' and select "Mouse mm10". This is a synonym for GRCm38, which is the current mouse assembly (reference genome)** 
+
+## Load the alignment 
+
+IGV needs an index file (`A_J.bam.bai`) next to the BAM file. Make it first by typing this in the Terminal:
+
+```bash
+samtools index A_J.bam
+```
+
+Then load the alignment file for the sample A_J (A_J.bam).
+
+**Go to ' _File -> Load from File…_ '. Go to `/home/manager/course_data/variant_calling/data`, select the "A_J.bam" BAM file and click ' _Open_ '.**
+
+## Exercises
+
+Use the IGV navigation bar, go to the region chr19:10,001,874-10,002,017 and inspect the SNP at position 10001946.
+
+**Q1:** How many forward aligned reads support the SNP call? 
+
+**Hint** Hover the mouse pointer over the coverage bar at the top (or click, depending on the IGV settings) to get this information.
+
+**Q2:** Was this SNP called by bcftools? 
+
+**Hint** Use `bcftools view -H -r 19:10001946 multi.filt.bcf` to verify
+
+**Q3:** Did this SNP pass the filters?
+
+**Hint** Look for this information in the BCF file
+
+Use the IGV navigation bar, go to the region chr19:10072443 and inspect the SNP at position 10072443.
+
+**Q4:** Was this SNP called by bcftools?
+
+**Q5:** Did the SNP pass the filters? 
+
+**Q6:** Does this look like a real SNP? Please explain why.
+
+Now continue to the next section of the tutorial: [Variant annotation](05_annotation.md)
+
+---
+
+[⬅ Previous](03_multi-sample-calling.md) · [Contents](00_introduction.md) · [Next ➡](05_annotation.md)
+
+<sub>Variant calling. Adapted from the WTAC-NGS `variant_calling` course (https://github.com/WTAC-NGS/variant_calling), CC BY 4.0. See README.md for credits and changes.</sub>

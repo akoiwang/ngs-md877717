@@ -46,6 +46,7 @@ When setup is finished, your screen looks like this:
   - **1. Unix crash course**
   - **2. File formats and QC**
   - **3. Read alignment**
+  - **4. Variant calling**
 - **B: Terminal (right).** Type every command here and press **Enter**.
 - **C: File explorer.** If you close the instructions, click this icon and open the `exercises` folder. Each module is a folder, and each page in it starts with a number (`00_introduction` first).
 - **D: Ports.** Some exercises use IGV or an HTML report. The exercise page tells you when to use this tab.
@@ -74,6 +75,16 @@ Type it into the Terminal and press **Enter**. Then follow the exercise page fro
 | The screen says the codespace has stopped | It stops after 30 minutes without activity. Click **Restart codespace**; your files are still there |
 | Pasting into the Terminal doesn't work | Use **Ctrl+Shift+V** (**Cmd+V** on a Mac) and click **Allow** if the browser asks |
 
+### Already have a codespace from an earlier class?
+
+Keep using it. Each time it starts, it downloads new exercise pages and copies data for new modules into `~/course_data`. Your own files are not changed. If a new module is still missing, type this into the Terminal:
+
+```bash
+bash /workspaces/ngs-md877717/.devcontainer/update.sh
+```
+
+(Codespaces created before 19 December 2026 don't run this by themselves, so run it once by hand.)
+
 ### When you finish
 
 Your work is kept in your codespace. To save your free hours (60 a month), stop it when you're done: go to **https://github.com/codespaces**, click **⋯** next to your codespace and choose **Stop codespace**. Next time, open it again from that page, or click the button in Step 1 and choose **Resume this codespace**.
@@ -85,6 +96,7 @@ Your work is kept in your codespace. To save your free hours (60 a month), stop 
 | 1. Unix crash course | `exercises/1_unix/` | `course_data/unix/` |
 | 2. File formats and QC | `exercises/2_file_formats_and_qc/` | `course_data/data_formats/` |
 | 3. Read alignment | `exercises/3_read_alignment/` | `course_data/read_alignment/` |
+| 4. Variant calling | `exercises/4_variant_calling/` | `course_data/variant_calling/` |
 
 More modules may be added later. The background lectures for these topics are on the [Genome Sequence Analysis Course website](https://wcscourses.github.io/Genome-Sequence-Analysis-Standardised-Resources/).
 
@@ -93,6 +105,7 @@ More modules may be added later. The background lectures for these topics are on
 - **Repository layout.** `course_data/` holds only the practice data students work on; it is copied to `/home/manager/course_data` in the codespace, where the user is `manager`. `exercises/` holds the student pages (with their images), which open as read-only Markdown previews on the left, with the Terminal on the right.
 - **Exercise pages** are generated from the original notebooks by `tools/build_exercises.py`. Every change from the originals is listed in that script. The notebooks and answers are **not** in this repository: keep them locally in `../ngs-md877717-instructor/original_materials/` (or set `NGS_ORIGINALS`), then run `python3 tools/build_exercises.py`. `exercises/START_HERE.md` is written by hand.
 - **Answers** are deliberately not in this repository. The original notebooks with answers are also available from the WTAC-NGS repositories linked below.
+- **Updates.** `.devcontainer/setup.sh` copies only module folders that are missing from `~/course_data`. `.devcontainer/update.sh` runs on every start (`postStartCommand`): `git pull --ff-only`, then `setup.sh`. New data and pages therefore reach existing codespaces. New **tools** in the image do not: a codespace keeps the image it was created with until it is rebuilt or recreated.
 - **Environment.** `.devcontainer/image/` defines the image (Bioconda tools plus a browser-based desktop for IGV). `.github/workflows/build-and-test.yml` builds it, runs `tests/test_exercises.sh` inside it and publishes it to `ghcr.io/akoiwang/ngs-md877717`. `.devcontainer/devcontainer.json` is what students get.
 - **Not included:** the Kraken contamination section of the data formats module (it needs a 4 GB database).
 
@@ -103,14 +116,15 @@ The material in `course_data/` and `exercises/` comes from the Wellcome Connecti
 - Introduction to Linux: https://github.com/WTAC-NGS/unix (© 2020 Jacqueline A. Keane)
 - File formats and QC: https://github.com/WTAC-NGS/data_formats (© 2016–2020 Genome Research Ltd.)
 - Read alignment: https://github.com/WTAC-NGS/read_alignment (© 2020 Thomas Keane, Vivek Iyer, Jacqueline A. Keane)
+- Variant calling: https://github.com/WTAC-NGS/variant_calling (Jacqui Keane, Thomas Keane, Petr Danecek; see its AUTHORS file)
 
 These materials are licensed under the [Creative Commons Attribution 4.0 International licence (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). Each module's original `LICENSE` file is kept in `licenses/`.
 
 ### Changes from the originals
 
 - Copied from the original repositories at these commits:
-  `unix` `fedeac6`, `data_formats` `f875687`, `read_alignment` `21456e2`.
+  `unix` `fedeac6`, `data_formats` `f875687`, `read_alignment` `21456e2`, `variant_calling` `ea22c18`.
 - Git history, the `lecture/` slide folders and macOS `.DS_Store` files were removed to keep the repository small. The slides are still available in the original repositories.
 - Only the practice data (`course_data/`) and the images used by the exercise pages are included. The original notebooks, answers and PDFs are not. For the Unix module, the exercise folders were moved up from `unix/practical/Notebooks/` to `unix/`, the example scripts were moved up from `advanced_bash/scripts/` to `advanced_bash/` and made executable, and `basic/directory_structure.png` was redrawn to show the new layout.
 - In `data_formats/data/`, the `lane1/` and `60A_Sc_DBVPG6044/` folders were removed. They held uncompressed FASTQ files that the exercises do not use.
-- The exercise notebooks were converted to read-only pages in `exercises/`, adapted for GitHub Codespaces. Paths were made consistent with `/home/manager/course_data`, typos were fixed (`Stypi.gff`, `bash_scripts/exercise_3.gff`), `gedit` was replaced by the built-in editor, instructions for viewing HTML reports and running IGV in the browser were added, and the Picard `FastqToSam` command was changed to the current option syntax. A FastQC section (raw-read QC, questions FQ1–FQ6) was added to the QC assessment page. The full list is in `tools/build_exercises.py`.
+- The exercise notebooks were converted to read-only pages in `exercises/`, adapted for GitHub Codespaces. Paths were made consistent with `/home/manager/course_data`, typos were fixed (`Stypi.gff`, `bash_scripts/exercise_3.gff`), `gedit` was replaced by the built-in editor, instructions for viewing HTML reports and running IGV in the browser were added, and the Picard `FastqToSam` command was changed to the current option syntax. A FastQC section (raw-read QC, questions FQ1–FQ6) was added to the QC assessment page. In the variant calling module, a `samtools index A_J.bam` step was added before loading the BAM into IGV, and a `bcftools view -r chr19:…` hint was changed to `19:…` to match the chromosome names in the data. The full list is in `tools/build_exercises.py`.
