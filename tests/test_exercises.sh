@@ -58,7 +58,7 @@ samtools view -C -T data/Saccharomyces_cerevisiae.EF4.68.dna.toplevel.fa -o data
 samtools view -b -T data/Saccharomyces_cerevisiae.EF4.68.dna.toplevel.fa -o data/yeast.bam data/yeast.cram
 picard FastqToSam -F1 data/13681_1#18_1.fastq.gz -F2 data/13681_1#18_2.fastq.gz -O data/13681_1#18.sam -SM 13681_1#18
 test -s 'data/13681_1#18.sam'
-samtools collate data/yeast.cram data/yeast.collated
+samtools collate --reference data/Saccharomyces_cerevisiae.EF4.68.dna.toplevel.fa data/yeast.cram data/yeast.collated
 samtools fastq -1 data/yeast.collated_1.fastq -2 data/yeast.collated_2.fastq data/yeast.collated.bam
 bcftools view -O z -o data/1kg.vcf.gz data/1kg.bcf
 bcftools view -O b -o data/1kg_2.bcf data/1kg.vcf.gz

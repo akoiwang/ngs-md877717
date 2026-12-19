@@ -172,6 +172,15 @@ FIXES = {
          "O=data/13681_1#18.sam SM=13681_1#18",
          "picard FastqToSam -F1 data/13681_1#18_1.fastq.gz -F2 data/13681_1#18_2.fastq.gz "
          "-O data/13681_1#18.sam -SM 13681_1#18"),
+        # Without --reference, samtools downloads the yeast reference from the EBI server
+        # to decode the CRAM file, which can hang for hours when that server is slow.
+        ("samtools collate data/yeast.cram data/yeast.collated",
+         "samtools collate --reference data/Saccharomyces_cerevisiae.EF4.68.dna.toplevel.fa "
+         "data/yeast.cram data/yeast.collated"),
+        ("we first use `samtools collate` to produce a collated BAM file.",
+         "we first use `samtools collate` to produce a collated BAM file. Reading a CRAM file needs "
+         "the reference genome it was compressed against, so we give it with `--reference` "
+         "(without it, samtools tries to download the reference from the internet)."),
     ],
     ("read_alignment", "index"): [
         ("The final command should launch the genome viewer IGV.",

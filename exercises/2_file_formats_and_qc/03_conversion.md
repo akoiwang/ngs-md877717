@@ -71,10 +71,10 @@ picard FastqToSam -h
 ```
 
 ## CRAM to FASTQ
-It is possible to convert CRAM to FASTQ directly using the `samtools fastq` command. However, for many applications we need the fastq files to be ordered so that the order of the reads in the first file match the order of the reads in the mate file. For this reason, we first use `samtools collate` to produce a collated BAM file.
+It is possible to convert CRAM to FASTQ directly using the `samtools fastq` command. However, for many applications we need the fastq files to be ordered so that the order of the reads in the first file match the order of the reads in the mate file. For this reason, we first use `samtools collate` to produce a collated BAM file. Reading a CRAM file needs the reference genome it was compressed against, so we give it with `--reference` (without it, samtools tries to download the reference from the internet).
 
 ```bash
-samtools collate data/yeast.cram data/yeast.collated
+samtools collate --reference data/Saccharomyces_cerevisiae.EF4.68.dna.toplevel.fa data/yeast.cram data/yeast.collated
 ```
 
 The newly produced BAM file will be called yeast.collated.bam. Let's use this to create two FASTQ files, one for the forward reads and one for the reverse reads:
