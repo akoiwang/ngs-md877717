@@ -80,10 +80,10 @@ Type it into the Terminal and press **Enter**. Then follow the exercise page fro
 Keep using it. Each time it starts, it downloads new exercise pages and copies data for new modules into `~/course_data`. Your own files are not changed. If a new module is still missing, type this into the Terminal:
 
 ```bash
-bash /workspaces/ngs-md877717/.devcontainer/update.sh
+cd /workspaces/ngs-md877717 && git pull && bash .devcontainer/setup.sh && cd ~
 ```
 
-(Codespaces created before 19 December 2026 don't run this by themselves, so run it once by hand.)
+(Codespaces created before 19 December 2026 don't update by themselves, so run this once by hand.)
 
 ### When you finish
 

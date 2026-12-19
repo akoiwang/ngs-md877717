@@ -42,7 +42,7 @@ Each page has **Previous**, **Contents** and **Next** links at the bottom.
 When a new module is added, your codespace picks it up by itself the next time it starts. If a module listed above is missing from the left or from `~/course_data`, type this into the Terminal:
 
 ```bash
-bash /workspaces/ngs-md877717/.devcontainer/update.sh
+cd /workspaces/ngs-md877717 && git pull && bash .devcontainer/setup.sh && cd ~
 ```
 
 It downloads the new pages and data. Your own files are not changed. If the **Explorer** still shows the old list, reload the browser tab.
