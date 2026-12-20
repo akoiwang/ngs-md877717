@@ -465,6 +465,23 @@ FIXES = {
          "the rest of a line."),
         ("call varants against", "call variants against"),
     ],
+    # MD877717: the original left empty boxes for students to fill; give the commands.
+    ("variant_calling", "multi-sample-calling"): [
+        ('To begin, check that there are two BAM files in the directory.',
+         'To begin, check that there are two BAM files in the directory. You should see `A_J.bam` and `NZO.bam`, one BAM file per mouse strain.'),
+        ('Now modify the variant calling command from the previous section to use both BAM files. Write the output to a BCF file called `multi.bcf`. ',
+         'Now modify the variant calling command from the previous section to use both BAM files. Write the output to a BCF file called `multi.bcf`. Compared with the single-sample command, three things change:\n\n- `*.bam` instead of `A_J.bam`: `*` matches every file ending in `.bam`, so both samples are called together.\n- `-Ob` instead of plain VCF: write compressed BCF (smaller and faster, as explained in the previous section).\n- `-o multi.bcf`: the new output file name.\n\n```bash\nbcftools mpileup -a AD -f GRCm38_68.19.fa *.bam -Ou | bcftools call -mv -Ob -o multi.bcf\n```'),
+        ('Now index the file `multi.bcf`',
+         'Now index the file `multi.bcf`, so that tools can jump straight to a region:\n\n```bash\nbcftools index multi.bcf\n```'),
+        ('Filter the file `multi.bcf` using the same filters as the previous section and write the output to a BCF file called `multi.filt.bcf`.',
+         "Filter the file `multi.bcf` using the same filters as the previous section and write the output to a BCF file called `multi.filt.bcf`. This is the same `bcftools filter` command as before: sites that fail are kept but labelled `LowQual` in the FILTER column, and sites that pass are labelled `PASS`.\n\n```bash\nbcftools filter -s LowQual -i'QUAL>=30 && AD[*:1]>=25' -g8 -G10 multi.bcf -Ob -o multi.filt.bcf\n```"),
+        ('Now index the `multi.filt.bcf` file.',
+         'Now index the `multi.filt.bcf` file.\n\n```bash\nbcftools index multi.filt.bcf\n```\n\nTo look inside a BCF file, use `bcftools view` (it is binary, so `less` alone shows nonsense):\n\n```bash\nbcftools view multi.filt.bcf | less -S\n```\n\nEach variant line now has **two** genotype columns at the end, one for each mouse.'),
+        ('**Q1:** What is the ts/tv of the raw calls and of the filtered set?',
+         '**Q1:** What is the ts/tv of the raw calls and of the filtered set? `multi.filt.bcf` still contains every call, so the whole file is the raw set, and `FILTER="PASS"` selects the filtered set:\n\n```bash\nbcftools stats multi.filt.bcf | grep TSTV | cut -f5\nbcftools stats -i \'FILTER="PASS"\' multi.filt.bcf | grep TSTV | cut -f5\n```\n\nHow do the two numbers compare, and how do they compare with the single-sample results?'),
+        ('**Q2:** What is the ts/tv of the removed sites?',
+         '**Q2:** What is the ts/tv of the removed sites? Use `-e` to keep only the sites that did **not** pass:\n\n```bash\nbcftools stats -e \'FILTER="PASS"\' multi.filt.bcf | grep TSTV | cut -f5\n```\n\nDoes it fit what you found for the single sample?'),
+    ],
     ("variant_calling", "visualisation"): [
         ("Start IGV by typing:", IGV_START),
         ('Open the mouse reference genome"', "Open the mouse reference genome."),
