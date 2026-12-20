@@ -39,11 +39,16 @@ When you start IGV, it will open a main window. At the top of this window you ha
 
 IGV provides several genomes which can be selected with the "Genome drop-down box" on the toolbar.
 
-**Go to ' _Genomes -> Download Hosted Genome…_ ', type mm10 in the search box, select the mouse mm10 genome. Leave the two options below the list on "Use remote sequence" and "Use remote annotations" (IGV then reads the genome over the internet as you browse, instead of downloading the whole mouse genome first), and click ' _OK_ '. mm10 is another name for GRCm38, the mouse reference genome our reads were aligned to. (The newest mouse assembly is GRCm39, also called mm39.)** 
+**Go to ' _Genomes -> Download Hosted Genome…_ ', type mm10 in the ' _Filter_ ' box, select "Mouse mm10". Leave the two options below the list on "Use remote sequence" and "Use remote annotations" (IGV then reads the genome over the internet as you browse, instead of downloading the whole mouse genome first), and click ' _OK_ '. mm10 is another name for GRCm38, the mouse reference genome our reads were aligned to. (The newest mouse assembly is GRCm39, also called mm39.)**
 
-![IGV - loading the mouse genome](images/load-mouse-ref.png "IGV - loading the mouse genome")
+![IGV - the Genomes menu](images/igv-genomes-menu.png "IGV - the Genomes menu")
 
-![IGV - list of available genomes](images/mouse-ref-dialog.png "IGV - list of available genomes")
+![IGV - Hosted Genomes window with Mouse mm10 selected](images/igv-hosted-genomes.png "IGV - Hosted Genomes")
+ 
+
+
+
+
 
 ### IGV toolbar and genome ruler
 

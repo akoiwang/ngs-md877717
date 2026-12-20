@@ -164,12 +164,14 @@ GLOBAL = [
     # MD877717: newer IGV has no "Load Genome From Server"; mm10/GRCm38 is no longer the
     # current mouse assembly (GRCm39/mm39 is, since 2020).
     ("Go to ' _Genomes -> Load Genome From Server…_ ' and select \"Mouse mm10\". This is a "
-     "synonym for GRCm38, which is the current mouse assembly (reference genome)",
-     "Go to ' _Genomes -> Download Hosted Genome…_ ', type mm10 in the search box, select "
-     "the mouse mm10 genome. Leave the two options below the list on \"Use remote sequence\" and "
+     "synonym for GRCm38, which is the current mouse assembly (reference genome)**",
+     "Go to ' _Genomes -> Download Hosted Genome…_ ', type mm10 in the ' _Filter_ ' box, select "
+     "\"Mouse mm10\". Leave the two options below the list on \"Use remote sequence\" and "
      "\"Use remote annotations\" (IGV then reads the genome over the internet as you browse, instead "
      "of downloading the whole mouse genome first), and click ' _OK_ '. mm10 is another name for GRCm38, the mouse "
-     "reference genome our reads were aligned to. (The newest mouse assembly is GRCm39, also called mm39.)"),
+     "reference genome our reads were aligned to. (The newest mouse assembly is GRCm39, also called mm39.)**"
+     "\n\n![IGV - the Genomes menu](images/igv-genomes-menu.png \"IGV - the Genomes menu\")\n\n"
+     "![IGV - Hosted Genomes window with Mouse mm10 selected](images/igv-hosted-genomes.png \"IGV - Hosted Genomes\")\n"),
     ("open a new terminal on your computer and type the command below",
      "type the command below into the Terminal on the right"),
     ("These are already installed on the VM you are using.",
@@ -347,6 +349,9 @@ FIXES = {
          "following questions:" + html_report_note("md5638_plot")),
     ],
     ("read_alignment", "visualisation"): [
+        # Old IGV "Load Genome From Server" screenshots; replaced by tools/images/ ones in GLOBAL.
+        ('![IGV - loading the mouse genome](images/load-mouse-ref.png "IGV - loading the mouse genome")', ""),
+        ('![IGV - list of available genomes](images/mouse-ref-dialog.png "IGV - list of available genomes")', ""),
         ("Start IGV by typing:", IGV_START),
         (" You can find a copy of this tutorial in your manual.", ""),
     ],
@@ -421,7 +426,9 @@ def convert(folder, module, title, pages):
 
     def copy_image(m):
         src = m.group(1) or m.group(2)
-        shutil.copy2(nb_dir / src, OUT / folder / "images" / Path(src).name)
+        # Screenshots added for MD877717 live in tools/images/ and win over the originals.
+        own = Path(__file__).resolve().parent / "images" / Path(src).name
+        shutil.copy2(own if own.exists() else nb_dir / src, OUT / folder / "images" / Path(src).name)
         return "images/" + Path(src).name
 
     for i, page in enumerate(pages):
