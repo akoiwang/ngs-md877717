@@ -111,6 +111,18 @@ In order to be able to compare indels between two datasets, we left-align such v
 
 **Q5:** Use the bcftools norm command to normalize the filtered callset. Note that you will need to provide the `--fasta-ref` option. Check in the output how many indels were realigned.
 
+**Hint:** the command has this structure. Replace each `<…>` with the right file name:
+
+```
+bcftools norm --fasta-ref <reference genome .fa> <filtered VCF from bcftools filter above> -o <new output file name>
+```
+
+- `<reference genome .fa>`: the same reference you used for variant calling.
+- `<filtered VCF …>`: the file made by the `bcftools filter` command above.
+- `<new output file name>`: choose a name, for example `out.flt.norm.vcf`.
+
+When it finishes, bcftools prints one summary line in the Terminal: `Lines   total/split/joined/realigned/…`. The numbers after it are in the same order, so the 4th number is the count of realigned indels.
+
 Now continue to the next section of the tutorial: [Multi-sample variant calling](03_multi-sample-calling.md)
 
 ---
