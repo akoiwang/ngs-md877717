@@ -233,6 +233,24 @@ FIXES = {
          "The final command should launch the genome viewer IGV." + IGV_NOTE),
     ],
     ("read_alignment", "alignment"): [
+        # MD877717: Q3 hint (where to look in the wide metrics table, how to count reads).
+        ("was the percent duplication?__",
+         "was the percent duplication?__\n\n"
+         "**Hint:** In `md5638.metrics.txt`, look for the line starting with `LIBRARY` and the "
+         "line below it: the column names and their values. The table is too wide to read "
+         "easily, so this command prints one column per line:\n\n"
+         "```bash\n"
+         "grep -A1 \"^LIBRARY\" md5638.metrics.txt | awk -F'\\t' 'NR==1{split($0,h)} "
+         "NR==2{for(i=1;i<=NF;i++) print h[i]\": \"$i}'\n"
+         "```\n\n"
+         "- Reads marked as duplicates = `UNPAIRED_READ_DUPLICATES` + 2 × `READ_PAIR_DUPLICATES` "
+         "(each pair is two reads).\n"
+         "- `PERCENT_DUPLICATION` is a fraction: 0.10 means 10%.\n"
+         "- `READ_PAIR_OPTICAL_DUPLICATES` are already counted in `READ_PAIR_DUPLICATES` "
+         "(duplicates made by the sequencer rather than by PCR). You don't need them here.\n\n"
+         "To check your count, `samtools flagstat` reports the duplicate reads directly, "
+         "on the line ending in `duplicates`:\n\n"
+         "```bash\nsamtools flagstat md5638.markdup.bam\n```"),
         # MD877717: Picard 3.3.0 MarkDuplicates crashes (NullPointerException in
         # getReadGroup) on reads without a read group, so add one at alignment
         # (both bwa mem commands) and give a fix for BAMs made without it.

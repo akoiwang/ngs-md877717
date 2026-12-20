@@ -225,6 +225,22 @@ picard MarkDuplicates I=md5638.sorted.bam O=md5638.markdup.bam M=md5638.metrics.
 __Q3: From looking at the output metrics file - how many reads were marked as duplicates? What
 was the percent duplication?__
 
+**Hint:** In `md5638.metrics.txt`, look for the line starting with `LIBRARY` and the line below it: the column names and their values. The table is too wide to read easily, so this command prints one column per line:
+
+```bash
+grep -A1 "^LIBRARY" md5638.metrics.txt | awk -F'\t' 'NR==1{split($0,h)} NR==2{for(i=1;i<=NF;i++) print h[i]": "$i}'
+```
+
+- Reads marked as duplicates = `UNPAIRED_READ_DUPLICATES` + 2 × `READ_PAIR_DUPLICATES` (each pair is two reads).
+- `PERCENT_DUPLICATION` is a fraction: 0.10 means 10%.
+- `READ_PAIR_OPTICAL_DUPLICATES` are already counted in `READ_PAIR_DUPLICATES` (duplicates made by the sequencer rather than by PCR). You don't need them here.
+
+To check your count, `samtools flagstat` reports the duplicate reads directly, on the line ending in `duplicates`:
+
+```bash
+samtools flagstat md5638.markdup.bam
+```
+
 Don't forget to generate an index for the new bam file using samtools.
 
 ```bash
