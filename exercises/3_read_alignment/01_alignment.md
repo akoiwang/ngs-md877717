@@ -24,7 +24,13 @@ Go to the `ref` directory that contains the fasta files of the reference genomes
 cd ~/course_data/read_alignment/data/ref
 ```
 
-Fasta files (.fa) are used to store raw sequencing information before aligning data. A single chromosome from the mouse genome is contained in the file GRCm38.68.dna.toplevel.chr7.fa.gz
+List the files in this directory:
+
+```bash
+ls
+```
+
+Fasta files (.fa) are used to store sequencing information before aligning data. A single chromosome from the mouse genome is contained in the file GRCm38.68.dna.toplevel.chr7.fa.gz
 
 View the file with zless (we use zless instead of less because the file is compressed):
 

@@ -183,6 +183,13 @@ FIXES = {
          "The final command should launch the genome viewer IGV." + IGV_NOTE),
     ],
     ("read_alignment", "alignment"): [
+        # MD877717: list the folder first, then point out the mouse file; "raw" removed
+        # (it made fasta sound like fastq).
+        ("Fasta files (.fa) are used to store raw sequencing information before aligning data. "
+         "A single chromosome from the mouse genome",
+         "List the files in this directory:\n\n```bash\nls\n```\n\n"
+         "Fasta files (.fa) are used to store sequencing information before aligning data. "
+         "A single chromosome from the mouse genome"),
         ("In your web browser open the file called md5638_plot.html to view the QC information "
          "and anser the following questions:",
          "Open the file `md5638_plot/index.html` to view the QC information and answer the "
