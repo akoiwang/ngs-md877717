@@ -349,6 +349,7 @@ FIXES = {
          "following questions:" + html_report_note("md5638_plot")),
     ],
     ("read_alignment", "visualisation"): [
+        ('![IGV - mismatch](images/igv-mismatch.png "IGV - mismatch")', ""),
         # MD877717: example from this exercise's own BAM (screenshot in tools/images/).
         ("by hovering over the coverage track. This will open a yellow box",
          "by clicking on the coverage track (or hovering, depending on your IGV settings). This opens a box"),

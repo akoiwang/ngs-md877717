@@ -156,7 +156,7 @@ Read are represented by grey or transparent/white bars which are stacked togethe
 
 Mismatches occur where the nucleotide in the aligned read is not the same as the nucleotide in that position on the reference genome. A mismatch is indicated by a coloured bar at the relevant position on the read. The colour of the bar represents the mismatched base in the read (red=T, yellow=G, blue=C and green=A).
 
-![IGV - mismatch](images/igv-mismatch.png "IGV - mismatch")
+
 
 ## IGV configuration
 
