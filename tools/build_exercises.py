@@ -105,6 +105,56 @@ IGV_NOTE = (
     "\n\n> 🖥️ **IGV in the codespace.** IGV is a desktop program, so here it opens on a **virtual desktop** in another browser tab. After typing the command:\n>\n> 1. Open the **Ports** tab next to the Terminal, find **IGV desktop (6080)** and click the globe icon 🌐.\n> 2. A new tab opens with the word **noVNC** and a **Connect** button in the middle. **Click Connect.**\n> 3. Wait. IGV can take up to a minute to appear.\n>\n> To find your files in IGV's *Open* dialogs, go to `/home/manager/course_data/`.\n>\n> **Getting your Terminal prompt back.** While IGV runs, it prints messages in the Terminal, so the `manager ➜ ~ $` prompt can disappear. Press **Enter** to see the prompt again. If that doesn't work, do one of these:\n>\n> - Close IGV (*File → Exit*), or press **Ctrl+C** in the Terminal (Ctrl, also on a Mac). Both stop IGV.\n> - To keep IGV open, start a second Terminal with the **+** button at the top of the Terminal panel and type your commands there.\n\n"
 )
 
+# Added for MD877717: zless shows only Ns at the start of mouse chr7, so give
+# commands that show the header, find the first real base and count N.
+F = "GRCm38.68.dna.toplevel.chr7.fa.gz"
+FASTA_EXPLORE = f"""
+
+### Seeing the sequence (A, C, G, T)
+
+The first lines of the file are all `N`. **N means an unknown base.** Every mouse chromosome starts with its centromere, a long stretch of repeats that could not be assembled, so the reference fills it with N.
+
+Press `q` to leave zless. Now explore the file with a few commands. Show only the header line:
+
+```bash
+zcat {F} | head -n 1
+```
+
+Find the first line that starts with a real base (`-n` prints the line number, `-m 1` stops at the first match):
+
+```bash
+zcat {F} | grep -n -m 1 "^[ACGT]"
+```
+
+Print that line and the next few. Use the line number you just found:
+
+```bash
+zcat {F} | sed -n '50002,50006p'
+```
+
+Each line holds 60 bases, so the line number tells you roughly where you are: line 50,002 is about base 3,000,000.
+
+Now jump to the middle of the chromosome, around 87 million bases, near the *Tyr* gene we study today (87,000,000 ÷ 60 ≈ line 1,450,000):
+
+```bash
+zcat {F} | sed -n '1450001,1450005p'
+```
+
+Count all the bases (everything except the header line and the line breaks), then count only the Ns:
+
+```bash
+zcat {F} | grep -v ">" | tr -d '\\n' | wc -c
+```
+
+```bash
+zcat {F} | grep -v ">" | tr -cd 'N' | wc -c
+```
+
+Does the first number match the length in the header? What fraction of chromosome 7 is unknown?
+
+> 💡 Inside `zless`, you can also type `/[ACGT]` and press **Enter** to jump to the first real base.
+"""
+
 # Replacements applied to every page (no error if absent).
 GLOBAL = [
     ("open a new terminal on your computer and type the command below",
@@ -183,6 +233,8 @@ FIXES = {
          "The final command should launch the genome viewer IGV." + IGV_NOTE),
     ],
     ("read_alignment", "alignment"): [
+        ("__Q1: What is the length of chromosome 7 of the mouse genome? (Hint: Look at the fasta header for chromosome 7)__",
+         "__Q1: What is the length of chromosome 7 of the mouse genome? (Hint: Look at the fasta header for chromosome 7)__" + FASTA_EXPLORE),
         # MD877717: list the folder first, then point out the mouse file; "raw" removed
         # (it made fasta sound like fastq).
         ("Fasta files (.fa) are used to store raw sequencing information before aligning data. "

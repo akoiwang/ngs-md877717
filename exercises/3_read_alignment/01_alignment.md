@@ -40,6 +40,51 @@ zless GRCm38.68.dna.toplevel.chr7.fa.gz
 
 __Q1: What is the length of chromosome 7 of the mouse genome? (Hint: Look at the fasta header for chromosome 7)__
 
+### Seeing the sequence (A, C, G, T)
+
+The first lines of the file are all `N`. **N means an unknown base.** Every mouse chromosome starts with its centromere, a long stretch of repeats that could not be assembled, so the reference fills it with N.
+
+Press `q` to leave zless. Now explore the file with a few commands. Show only the header line:
+
+```bash
+zcat GRCm38.68.dna.toplevel.chr7.fa.gz | head -n 1
+```
+
+Find the first line that starts with a real base (`-n` prints the line number, `-m 1` stops at the first match):
+
+```bash
+zcat GRCm38.68.dna.toplevel.chr7.fa.gz | grep -n -m 1 "^[ACGT]"
+```
+
+Print that line and the next few. Use the line number you just found:
+
+```bash
+zcat GRCm38.68.dna.toplevel.chr7.fa.gz | sed -n '50002,50006p'
+```
+
+Each line holds 60 bases, so the line number tells you roughly where you are: line 50,002 is about base 3,000,000.
+
+Now jump to the middle of the chromosome, around 87 million bases, near the *Tyr* gene we study today (87,000,000 ÷ 60 ≈ line 1,450,000):
+
+```bash
+zcat GRCm38.68.dna.toplevel.chr7.fa.gz | sed -n '1450001,1450005p'
+```
+
+Count all the bases (everything except the header line and the line breaks), then count only the Ns:
+
+```bash
+zcat GRCm38.68.dna.toplevel.chr7.fa.gz | grep -v ">" | tr -d '\n' | wc -c
+```
+
+```bash
+zcat GRCm38.68.dna.toplevel.chr7.fa.gz | grep -v ">" | tr -cd 'N' | wc -c
+```
+
+Does the first number match the length in the header? What fraction of chromosome 7 is unknown?
+
+> 💡 Inside `zless`, you can also type `/[ACGT]` and press **Enter** to jump to the first real base.
+
+
 ## Align the data with bwa
 
 Go to the `~/course_data/read_alignment/data/Exercise1/fastq/` directory - you can use this command: 
