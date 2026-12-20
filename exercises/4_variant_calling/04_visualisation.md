@@ -15,6 +15,11 @@ Start IGV by typing:
 > 3. Wait. IGV can take up to a minute to appear.
 >
 > To find your files in IGV's *Open* dialogs, go to `/home/manager/course_data/`.
+>
+> **Getting your Terminal prompt back.** While IGV runs, it prints messages in the Terminal, so the `manager ➜ ~ $` prompt can disappear. Press **Enter** to see the prompt again. If that doesn't work, do one of these:
+>
+> - Close IGV (*File → Exit*), or press **Ctrl+C** in the Terminal (Ctrl, also on a Mac). Both stop IGV.
+> - To keep IGV open, start a second Terminal with the **+** button at the top of the Terminal panel and type your commands there.
 
 
 

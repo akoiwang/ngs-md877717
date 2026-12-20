@@ -102,7 +102,7 @@ FASTQC_SECTION = (
 )
 
 IGV_NOTE = (
-    "\n\n> 🖥️ **IGV in the codespace.** IGV is a desktop program, so here it opens on a **virtual desktop** in another browser tab. After typing the command:\n>\n> 1. Open the **Ports** tab next to the Terminal, find **IGV desktop (6080)** and click the globe icon 🌐.\n> 2. A new tab opens with the word **noVNC** and a **Connect** button in the middle. **Click Connect.**\n> 3. Wait. IGV can take up to a minute to appear.\n>\n> To find your files in IGV's *Open* dialogs, go to `/home/manager/course_data/`.\n\n"
+    "\n\n> 🖥️ **IGV in the codespace.** IGV is a desktop program, so here it opens on a **virtual desktop** in another browser tab. After typing the command:\n>\n> 1. Open the **Ports** tab next to the Terminal, find **IGV desktop (6080)** and click the globe icon 🌐.\n> 2. A new tab opens with the word **noVNC** and a **Connect** button in the middle. **Click Connect.**\n> 3. Wait. IGV can take up to a minute to appear.\n>\n> To find your files in IGV's *Open* dialogs, go to `/home/manager/course_data/`.\n>\n> **Getting your Terminal prompt back.** While IGV runs, it prints messages in the Terminal, so the `manager ➜ ~ $` prompt can disappear. Press **Enter** to see the prompt again. If that doesn't work, do one of these:\n>\n> - Close IGV (*File → Exit*), or press **Ctrl+C** in the Terminal (Ctrl, also on a Mac). Both stop IGV.\n> - To keep IGV open, start a second Terminal with the **+** button at the top of the Terminal panel and type your commands there.\n\n"
 )
 
 # Replacements applied to every page (no error if absent).
