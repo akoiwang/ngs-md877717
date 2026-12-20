@@ -233,6 +233,28 @@ FIXES = {
          "The final command should launch the genome viewer IGV." + IGV_NOTE),
     ],
     ("read_alignment", "alignment"): [
+        # MD877717: Picard 3.3.0 MarkDuplicates crashes (NullPointerException in
+        # getReadGroup) on reads without a read group, so add one at alignment
+        # (both bwa mem commands) and give a fix for BAMs made without it.
+        ("bwa mem ../../ref/", "bwa mem -R '@RG\\tID:md5638\\tSM:md5638' ../../ref/"),
+        ("therefore you will have to redirect the result into a SAM file.",
+         "therefore you will have to redirect the result into a SAM file.\n\n"
+         "The `-R` option adds a **read group** to every read: a label saying which sample "
+         "(`SM:md5638`) and which sequencing run (`ID:md5638`) the read came from. "
+         "`\\t` means a tab. Picard MarkDuplicates, used below, stops with an error if the "
+         "reads have no read group."),
+        ("You will also need to specify the duplication metrics output file using ‘M=’ "
+         "(e.g. md5638.markdup.metrics).",
+         "You will also need to specify the duplication metrics output file using ‘M=’ "
+         "(e.g. md5638.markdup.metrics).\n\n"
+         "> ⚠️ If MarkDuplicates stops with `NullPointerException … getReadGroup() is null`, "
+         "your BAM file has no read group (it was aligned without `-R`). Add one, then run "
+         "MarkDuplicates again:\n>\n"
+         "> ```bash\n"
+         "> samtools addreplacerg -r '@RG\\tID:md5638\\tSM:md5638' -o md5638.rg.bam md5638.sorted.bam\n"
+         "> mv md5638.rg.bam md5638.sorted.bam\n"
+         "> samtools index md5638.sorted.bam\n"
+         "> ```"),
         # MD877717: explain the samtools sort options and point to the manual pages.
         ("to produce a new BAM file called `md5638.sorted.bam` that is sorted by position.",
          "to produce a new BAM file called `md5638.sorted.bam` that is sorted by position.\n\n"

@@ -139,8 +139,10 @@ cd ../Exercise1/fastq
 
 Use the `bwa mem` command to align the fastq files to the mouse reference genome. By default bwa outputs SAM format directly to the standard output (in this case your terminal window), therefore you will have to redirect the result into a SAM file.
 
+The `-R` option adds a **read group** to every read: a label saying which sample (`SM:md5638`) and which sequencing run (`ID:md5638`) the read came from. `\t` means a tab. Picard MarkDuplicates, used below, stops with an error if the reads have no read group.
+
 ```bash
-bwa mem ../../ref/GRCm38.68.dna.toplevel.chr7.fa.gz md5638a_7_87000000_R1.fastq.gz md5638a_7_87000000_R2.fastq.gz > md5638.sam
+bwa mem -R '@RG\tID:md5638\tSM:md5638' ../../ref/GRCm38.68.dna.toplevel.chr7.fa.gz md5638a_7_87000000_R1.fastq.gz md5638a_7_87000000_R2.fastq.gz > md5638.sam
 ```
 
 This may take a few minutes, please be patient.
@@ -187,7 +189,7 @@ To produce the sorted BAM file above we had to carry out several separate comman
 You can combine all of these commands together using unix pipes, and do all of this data processing together and avoid writing intermediate files. To do this type:
 
 ```bash
-bwa mem ../../ref/GRCm38.68.dna.toplevel.chr7.fa.gz md5638a_7_87000000_R1.fastq.gz md5638a_7_87000000_R2.fastq.gz | samtools view -O BAM - | samtools sort -T temp -O bam -o md5638_2.sorted.bam -
+bwa mem -R '@RG\tID:md5638\tSM:md5638' ../../ref/GRCm38.68.dna.toplevel.chr7.fa.gz md5638a_7_87000000_R1.fastq.gz md5638a_7_87000000_R2.fastq.gz | samtools view -O BAM - | samtools sort -T temp -O bam -o md5638_2.sorted.bam -
 ```
 
 Now index the BAM file:
@@ -207,6 +209,14 @@ picard MarkDuplicates
 ```
 
 Now run MarkDuplicates using the ‘I=’ option to specify the input BAM file and the ‘O=’ option to specify the output file (e.g. md5638.markdup.bam). You will also need to specify the duplication metrics output file using ‘M=’ (e.g. md5638.markdup.metrics).
+
+> ⚠️ If MarkDuplicates stops with `NullPointerException … getReadGroup() is null`, your BAM file has no read group (it was aligned without `-R`). Add one, then run MarkDuplicates again:
+>
+> ```bash
+> samtools addreplacerg -r '@RG\tID:md5638\tSM:md5638' -o md5638.rg.bam md5638.sorted.bam
+> mv md5638.rg.bam md5638.sorted.bam
+> samtools index md5638.sorted.bam
+> ```
 
 ```bash
 picard MarkDuplicates I=md5638.sorted.bam O=md5638.markdup.bam M=md5638.metrics.txt
