@@ -159,6 +159,15 @@ __Q2: How much space is saved by using a BAM file instead of a SAM file?__
 
 The BAM files produced by BWA are sorted by read name (same order as the original fastq files). However, most viewing and variant calling software require the BAM files to be sorted by reference coordinate position and indexed for rapid retrieval. Therefore, use ‘samtools sort’ to produce a new BAM file called `md5638.sorted.bam` that is sorted by position.
 
+The options in the command below mean:
+
+- `-T temp`: while sorting, samtools writes temporary files whose names start with `temp` (`temp.0000.bam`, `temp.0001.bam`, …). It deletes them when it finishes.
+- `-O bam`: write the output in BAM format.
+- `-o md5638.sorted.bam`: the name of the output file.
+- `md5638.bam` (the last item, with no option in front): the input file.
+
+> 📖 **Finding out what options mean.** Every samtools command has a manual page. Type `man samtools-sort` (or `man samtools-index`, `man samtools-view`, …) in the Terminal, use the arrow keys to scroll, and press `q` to quit. For a shorter list of options, type `samtools sort --help`. Most other tools work the same way, e.g. `bwa mem` with nothing after it prints its options.
+
 ```bash
 samtools sort -T temp -O bam -o md5638.sorted.bam md5638.bam
 ```

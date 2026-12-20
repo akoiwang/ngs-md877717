@@ -233,6 +233,20 @@ FIXES = {
          "The final command should launch the genome viewer IGV." + IGV_NOTE),
     ],
     ("read_alignment", "alignment"): [
+        # MD877717: explain the samtools sort options and point to the manual pages.
+        ("to produce a new BAM file called `md5638.sorted.bam` that is sorted by position.",
+         "to produce a new BAM file called `md5638.sorted.bam` that is sorted by position.\n\n"
+         "The options in the command below mean:\n\n"
+         "- `-T temp`: while sorting, samtools writes temporary files whose names start with "
+         "`temp` (`temp.0000.bam`, `temp.0001.bam`, …). It deletes them when it finishes.\n"
+         "- `-O bam`: write the output in BAM format.\n"
+         "- `-o md5638.sorted.bam`: the name of the output file.\n"
+         "- `md5638.bam` (the last item, with no option in front): the input file.\n\n"
+         "> 📖 **Finding out what options mean.** Every samtools command has a manual page. "
+         "Type `man samtools-sort` (or `man samtools-index`, `man samtools-view`, …) in the "
+         "Terminal, use the arrow keys to scroll, and press `q` to quit. For a shorter list of "
+         "options, type `samtools sort --help`. Most other tools work the same way, e.g. "
+         "`bwa mem` with nothing after it prints its options."),
         # MD877717: the original says "you can use this command:" but gives none, and the
         # index check had no command. Add cd + ls with what students should see.
         ("Go to the `~/course_data/read_alignment/data/Exercise1/fastq/` directory - you can use "
