@@ -66,13 +66,31 @@ bcftools stats out.vcf | grep TSTV
 bcftools stats out.vcf | grep TSTV | cut -f5
 ```
 
-**Q2:** Calculate ts/tv of the set filtered as above by adding -i 'QUAL>=30 && AD[*:1]>=25' to the bcftools stats  command. (Here the asterisk followed by a colon tells the program to apply the filtering to all samples. At least one sample must pass in order for a site to pass.) After applying the filter, you should observe an increased ts/tv value.
+> **Why ts/tv?** Transitions (A↔G, C↔T) happen more often in real genomes than transversions (all other changes). Real SNPs in mouse or human have a ts/tv of about 2. Random errors hit all 12 possible base changes equally, and only 4 of those 12 are transitions, so errors give a ts/tv of about 0.5. The higher the ts/tv, the cleaner the call set.
 
+**Q2:** Calculate the ts/tv of the filtered set only, using the same filter as in Q1:
 
-**Q3:** Can you do the reverse and find out the ts/tv of the removed sites? Use the `-e` option instead of `-i`. The ts/tv of the removed low-quality sites should be lower.
+```bash
+bcftools stats -i 'QUAL>=30 && AD[*:1]>=25' out.vcf | grep TSTV | cut -f5
+```
 
+(`AD[*:1]` applies the condition to all samples; at least one sample must pass for a site to pass.) Compare the number with the ts/tv of the raw call set above. Did it go up or down? What does that tell you about the sites the filter kept?
 
-**Q4:** The test data come from an inbred homozygous mouse, therefore any heterozygous genotypes are most likely mapping and alignment artefacts. Can you find out what is the ts/tv of the heterozyous SNPs? Do you expect higher or lower ts/tv? Use the filtering expression `-i 'GT="het"'` to select sites with heterozygous genotypes.
+**Q3:** Now do the reverse: `-e` (exclude) keeps only the sites that **fail** the filter.
+
+```bash
+bcftools stats -e 'QUAL>=30 && AD[*:1]>=25' out.vcf | grep TSTV | cut -f5
+```
+
+How does this ts/tv compare with Q2 and with the raw set? What kind of sites did the filter remove?
+
+**Q4:** The test data come from an inbred homozygous mouse, so any heterozygous genotype is most likely a mapping or alignment artefact. Select only the heterozygous sites:
+
+```bash
+bcftools stats -i 'GT="het"' out.vcf | grep TSTV | cut -f5
+```
+
+Is this ts/tv higher or lower than the other sets? How does that fit the idea that these calls are mostly artefacts?
 
 Another useful command is `bcftools filter`  which allows to "soft filter" the VCF: instead of removing sites, it can annotate the FILTER column to indicate sites which fail. Apply the above filters ('QUAL>=30 && AD[*:1]>=25') to produce a final callset, adding also the `--SnpGap` and the `--IndelGap` option to filter variants in close proximity to indels:
 
