@@ -4,11 +4,18 @@ This repository holds the **data**, the **exercise instructions** and a ready-to
 
 ## For students
 
+**Which one are you?**
+
+- **(A) [This is my first time running these exercises → click here](#a-first-time-create-your-codespace)**
+- **(B) [I have already created a codespace for MD877717 → click here](#b-already-have-a-codespace-open-it-and-update-it)**
+
 You don't need to install anything. You need:
 - a computer with a web browser (Chrome, Edge or Firefox work best)
 - a **GitHub account**. A free account is fine; [sign up here](https://github.com/signup) before class if you don't have one.
 
-### Step 1: Click the button
+### A. First time: create your codespace
+
+#### Step A1: Click the button
 
 Sign in to GitHub, then click this button:
 
@@ -16,15 +23,13 @@ Sign in to GitHub, then click this button:
 
 <img src="docs/images/step1-open.svg" alt="The Open in GitHub Codespaces button on this page" width="700">
 
-### Step 2: Create your codespace
+#### Step A2: Create your codespace
 
 A page called **Create a new codespace** opens. Leave the settings as they are and click the green **Create new codespace** button.
 
-If you have opened this course before, the page offers **Resume this codespace**. Click that instead, so you continue where you left off.
-
 <img src="docs/images/step2-create.svg" alt="The Create new codespace page with the green button highlighted" width="700">
 
-### Step 3: Wait 2–5 minutes the first time
+#### Step A3: Wait 2–5 minutes
 
 A dark screen appears, first saying *Setting up your codespace*, and then the editor opens. In the background, a Terminal copies the course data for you. **Don't close the browser tab.** You're ready when the Terminal shows:
 
@@ -32,11 +37,39 @@ A dark screen appears, first saying *Setting up your codespace*, and then the ed
 Setup finished. Course data is in /home/manager/course_data
 ```
 
-Later visits take only a few seconds.
-
 <img src="docs/images/step3-wait.svg" alt="The codespace setup screen with the Setup finished message" width="700">
 
-### Step 4: Find your way around
+Now go to [Find your way around](#find-your-way-around).
+
+### B. Already have a codespace: open it and update it
+
+Use the codespace you created before. **Don't create a new one.** Your own files are kept, and the update below adds the new exercise pages and data. All of B takes about **1–2 minutes**.
+
+#### Step B1: Open your codespace (about 30 seconds – 1 minute)
+
+Go to **https://github.com/codespaces** and click the codespace whose repository is **akoiwang/ngs-md877717**. (Or click the button in Step A1 and choose **Resume this codespace**.)
+
+<img src="docs/images/stepB1-open-existing.svg" alt="The Your codespaces page with the ngs-md877717 codespace highlighted" width="700">
+
+#### Step B2: Update it (usually under 1 minute)
+
+Click inside the **Terminal** on the right, type (or paste) this command and press **Enter**:
+
+```bash
+cd /workspaces/ngs-md877717 && git pull && bash .devcontainer/setup.sh && cd ~
+```
+
+<img src="docs/images/stepB2-update.svg" alt="The Terminal after running the update command, ending with Setup finished" width="700">
+
+- `git pull` downloads the new exercise pages. It takes a few seconds. If there is nothing new, it says `Already up to date.`
+- `setup.sh` copies the data for any new module into `~/course_data` (up to about a minute for a large module). Data you already have is not touched.
+- You're done when you see `Setup finished` and the prompt `manager ➜ ~ $` again.
+
+If `git pull` says *Your local changes … would be overwritten*, you edited an exercise page. Run `cd /workspaces/ngs-md877717 && git checkout -- . && cd ~` and then the update command again. This resets only the exercise pages, not your files in `~/course_data`.
+
+If the new module still doesn't appear on the *Welcome* page, close that tab and reopen `exercises/START_HERE.md` from the file explorer (C below).
+
+### Find your way around
 
 When setup is finished, your screen looks like this:
 
@@ -53,7 +86,7 @@ When setup is finished, your screen looks like this:
 
 > ⚠️ **The instruction pages are not notebooks.** Unlike Colab, nothing on them can be run. Read the instructions and type each command into the Terminal yourself.
 
-### Step 5: Start the module
+### Start the module
 
 Each module's first page (`00_introduction`) begins with a `cd` command that takes you to that module's data. For example, for file formats and QC:
 
@@ -75,19 +108,9 @@ Type it into the Terminal and press **Enter**. Then follow the exercise page fro
 | The screen says the codespace has stopped | It stops after 30 minutes without activity. Click **Restart codespace**; your files are still there |
 | Pasting into the Terminal doesn't work | Use **Ctrl+Shift+V** (**Cmd+V** on a Mac) and click **Allow** if the browser asks |
 
-### Already have a codespace from an earlier class?
-
-Keep using it. Each time it starts, it downloads new exercise pages and copies data for new modules into `~/course_data`. Your own files are not changed. If a new module is still missing, type this into the Terminal:
-
-```bash
-cd /workspaces/ngs-md877717 && git pull && bash .devcontainer/setup.sh && cd ~
-```
-
-(Codespaces created before 19 December 2026 don't update by themselves, so run this once by hand.)
-
 ### When you finish
 
-Your work is kept in your codespace. To save your free hours (60 a month), stop it when you're done: go to **https://github.com/codespaces**, click **⋯** next to your codespace and choose **Stop codespace**. Next time, open it again from that page, or click the button in Step 1 and choose **Resume this codespace**.
+Your work is kept in your codespace. To save your free hours (60 a month), stop it when you're done: go to **https://github.com/codespaces**, click **⋯** next to your codespace and choose **Stop codespace**. Next time, follow [B](#b-already-have-a-codespace-open-it-and-update-it).
 
 ## Modules
 

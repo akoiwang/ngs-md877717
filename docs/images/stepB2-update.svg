@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" width="800" height="440" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+  <rect width="800" height="440" rx="10" fill="#ffffff" stroke="#d0d7de"/>
+  <!-- activity bar -->
+  <rect x="1" y="1" width="44" height="438" rx="10" fill="#2c2c2c"/>
+  <rect x="12" y="20" width="20" height="24" rx="2" fill="none" stroke="#ffffff" stroke-width="2"/>
+  <path d="M17 26h10M17 32h10M17 38h6" stroke="#fff" stroke-width="1.6"/>
+  <!-- instructions page (left, narrow) -->
+  <rect x="45" y="1" width="250" height="30" fill="#f3f3f3"/>
+  <rect x="45" y="1" width="190" height="30" fill="#ffffff"/>
+  <text x="58" y="21" font-size="12" fill="#1f2328">Preview START_HERE.md</text>
+  <text x="60" y="70" font-size="16" font-weight="600" fill="#1f2328">Welcome to the</text>
+  <text x="60" y="90" font-size="16" font-weight="600" fill="#1f2328">NGS course</text>
+  <text x="60" y="124" font-size="13" font-weight="600" fill="#1f2328">Modules</text>
+  <g font-size="12" fill="#0969da">
+    <text x="70" y="146">1. Unix crash course</text>
+    <text x="70" y="166">2. File formats and QC</text>
+    <text x="70" y="186">3. Read alignment</text>
+    <text x="70" y="206">4. Variant calling</text>
+  </g>
+  <!-- terminal panel (right, wide) -->
+  <rect x="295" y="1" width="504" height="438" fill="#1e1e1e"/>
+  <rect x="295" y="1" width="504" height="30" fill="#252526"/>
+  <text x="310" y="21" font-size="11" fill="#e6edf3" font-weight="600">TERMINAL</text>
+  <rect x="302" y="6" width="68" height="20" rx="4" fill="none" stroke="#e8590c" stroke-width="2"/>
+  <g font-family="Menlo, Consolas, monospace" font-size="11.5">
+    <text x="308" y="82" fill="#3fb950">manager ➜ <tspan fill="#3b8eea">~</tspan> <tspan fill="#e6edf3">$ cd /workspaces/ngs-md877717 &amp;&amp; git pull &amp;&amp;</tspan></text>
+    <text x="308" y="98" fill="#e6edf3">bash .devcontainer/setup.sh &amp;&amp; cd ~</text>
+    <text x="308" y="124" fill="#e6edf3">Updating b82fec9..4f1c2d7</text>
+    <text x="308" y="140" fill="#e6edf3">Fast-forward</text>
+    <text x="308" y="156" fill="#e6edf3"> exercises/4_variant_calling/… | 12 +++++-</text>
+    <text x="308" y="172" fill="#e6edf3"> 3 files changed, 40 insertions(+)</text>
+    <text x="308" y="196" fill="#e6edf3">Copying course data: variant_calling ...</text>
+    <text x="308" y="212" fill="#e6edf3">NGS course | data: ~/course_data | …</text>
+    <text x="308" y="228" fill="#e6edf3">Setup finished. Course data is in</text>
+    <text x="308" y="244" fill="#e6edf3">/home/manager/course_data</text>
+    <text x="308" y="268" fill="#3fb950">manager ➜ <tspan fill="#3b8eea">~</tspan> <tspan fill="#e6edf3">$ ▌</tspan></text>
+  </g>
+  <!-- highlight the command and the finish line -->
+  <rect x="302" y="68" width="490" height="36" rx="5" fill="none" stroke="#e8590c" stroke-width="2.5"/>
+  <rect x="302" y="216" width="300" height="34" rx="5" fill="none" stroke="#3fb950" stroke-width="2.5"/>
+  <!-- callouts -->
+  <circle cx="780" cy="86" r="13" fill="#e8590c"/><text x="780" y="91" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+  <circle cx="616" cy="233" r="13" fill="#3fb950"/><text x="616" y="238" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+  <g font-size="12" fill="#e6edf3">
+    <text x="308" y="296"><tspan font-weight="700" fill="#e8590c">2</tspan>  Click in the Terminal, type (or paste) the command,</text>
+    <text x="324" y="314">press Enter.</text>
+    <text x="308" y="340"><tspan font-weight="700" fill="#3fb950">3</tspan>  Done when you see <tspan font-weight="700">Setup finished</tspan> and a new prompt.</text>
+    <text x="324" y="358">Usually under 1 minute.</text>
+    <text x="308" y="384" fill="#9da5b4">If nothing changed, git says "Already up to date."</text>
+  </g>
+  <text x="60" y="420" font-size="11" fill="#8c959f">Diagram, not a screenshot.</text>
+</svg>
