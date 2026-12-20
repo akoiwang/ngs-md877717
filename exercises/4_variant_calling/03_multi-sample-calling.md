@@ -146,6 +146,7 @@ Somatic variant calling (not covered today) is different:
 - **The allele fraction can be anything,** for example 5% or 20%. A tumour sample also contains normal cells, and a mutation may be in only one subclone of the tumour. A germline caller would dismiss many of these as errors.
 - **It needs a matched normal sample** (e.g. blood from the same patient). Variants found in both tumour and normal are germline and are removed; variants found only in the tumour are somatic.
 - **It uses specialised callers,** such as GATK **Mutect2**, **Strelka2** or **VarScan2**, often with a "panel of normals" to remove recurring artefacts, and usually deeper sequencing to detect low-fraction variants.
+- **Example of a full somatic workflow:** GATK's [Somatic short variant discovery (SNVs + Indels)](https://gatk.broadinstitute.org/hc/en-us/articles/360035894731-Somatic-short-variant-discovery-SNVs-Indels) shows the steps from tumour and normal BAM files to filtered somatic calls with Mutect2.
 
 Now continue to the next section of the tutorial: [Visualising variants](04_visualisation.md)
 
