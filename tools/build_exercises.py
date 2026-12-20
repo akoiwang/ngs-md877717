@@ -497,6 +497,8 @@ FIXES = {
          '**Q2:** What is the ts/tv of the removed sites?\n\n```bash\nbcftools stats -e \'FILTER="PASS"\' multi.filt.bcf | grep TSTV | cut -f5\n```\n\nIn plain words: *exclude (`-e`) the variants that passed, and show me the ts/tv of everything that is left*, i.e. only the calls the filters removed.\n\nDoes it fit what you found for the single sample?'),
     ],
     ("variant_calling", "visualisation"): [
+        ('Use the IGV navigation bar, go to the region chr19:10072443 and inspect the SNP at position 10072443.',
+         "Now let's move to a different region. Use the IGV navigation bar, go to the region chr19:10072443 and inspect the SNP at position 10072443."),
         ("Start IGV by typing:", IGV_START),
         ('Open the mouse reference genome"', "Open the mouse reference genome."),
         # IGV needs a .bai index next to the BAM; the original practical never makes one.

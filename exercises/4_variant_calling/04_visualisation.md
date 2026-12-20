@@ -78,7 +78,7 @@ bcftools view -H -r 19:10001946 multi.filt.bcf
 
 **Hint** Look for this information in the BCF file
 
-Use the IGV navigation bar, go to the region chr19:10072443 and inspect the SNP at position 10072443.
+Now let's move to a different region. Use the IGV navigation bar, go to the region chr19:10072443 and inspect the SNP at position 10072443.
 
 **Q4:** Was this SNP called by bcftools?
 
