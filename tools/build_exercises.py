@@ -349,6 +349,21 @@ FIXES = {
          "following questions:" + html_report_note("md5638_plot")),
     ],
     ("read_alignment", "visualisation"): [
+        # MD877717: example from this exercise's own BAM (screenshot in tools/images/).
+        ("by hovering over the coverage track. This will open a yellow box",
+         "by clicking on the coverage track (or hovering, depending on your IGV settings). This opens a box"),
+        ("In the example shown below, 95 reads mapped, 50 forward and 45 reverse, all of which called A "
+         "at position 202,768 on chromosome PccAS_05_v3. This is just an example for illustrative "
+         "purposes, please do not try to look at this position in IGV here.",
+         "In the example shown below (the small box on the left), 43 reads mapped at position "
+         "chr7:87,481,430, 21 forward and 22 reverse, and all of them called C. You can go to this "
+         "position and check it yourself."),
+        ("Hovering over an individual read will display information about its alignment.\n\n"
+         "(images/igv-read-information.png \"IGV - read information\")",
+         "Clicking on (or hovering over) an individual read displays information about its "
+         "alignment. In the screenshot above, the large box on the right shows one read: its name, "
+         "mapping quality (MAPQ 60), CIGAR (`151M`: all 151 bases aligned), whether it is the first "
+         "or second read of its pair, where its mate aligned and the insert size (392 bp)."),
         # MD877717: send students to the sequenced region straight after loading the BAM;
         # the sections below then explain what they see and how to move around.
         ("must be in the same directory for IGV to load them properly.",

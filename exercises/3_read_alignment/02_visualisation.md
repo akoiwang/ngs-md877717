@@ -146,15 +146,13 @@ At the genome level view, there will be no coverage plot or read alignments visi
 
 ### Coverage information
 
-When zoomed in to view a region, you can get alignment information for each position in the genome by hovering over the coverage track. This will open a yellow box which tells you the total number of reads mapped at that position, a breakdown of the mapped nucleotide frequencies and the number of reads mapping in a forward/reverse orientation. In the example shown below, 95 reads mapped, 50 forward and 45 reverse, all of which called A at position 202,768 on chromosome PccAS_05_v3. This is just an example for illustrative purposes, please do not try to look at this position in IGV here.
+When zoomed in to view a region, you can get alignment information for each position in the genome by clicking on the coverage track (or hovering, depending on your IGV settings). This opens a box which tells you the total number of reads mapped at that position, a breakdown of the mapped nucleotide frequencies and the number of reads mapping in a forward/reverse orientation. In the example shown below (the small box on the left), 43 reads mapped at position chr7:87,481,430, 21 forward and 22 reverse, and all of them called C. You can go to this position and check it yourself.
 
 ![IGV - coverage information](images/igv-coverage-stats.png "IGV - coverage information")
 
 ### Viewing individual read alignment information
 
-Read are represented by grey or transparent/white bars which are stacked together where they align to the reference genome. Reads are pointed to indicate the orientation in which they mapped i.e. on the forward or reverse strand. Hovering over an individual read will display information about its alignment.
-
-(images/igv-read-information.png "IGV - read information")
+Read are represented by grey or transparent/white bars which are stacked together where they align to the reference genome. Reads are pointed to indicate the orientation in which they mapped i.e. on the forward or reverse strand. Clicking on (or hovering over) an individual read displays information about its alignment. In the screenshot above, the large box on the right shows one read: its name, mapping quality (MAPQ 60), CIGAR (`151M`: all 151 bases aligned), whether it is the first or second read of its pair, where its mate aligned and the insert size (392 bp).
 
 Mismatches occur where the nucleotide in the aligned read is not the same as the nucleotide in that position on the reference genome. A mismatch is indicated by a coloured bar at the relevant position on the read. The colour of the bar represents the mismatched base in the read (red=T, yellow=G, blue=C and green=A).
 
