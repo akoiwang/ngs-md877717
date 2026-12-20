@@ -60,10 +60,15 @@ Use the IGV navigation bar, go to the region chr19:10,001,874-10,002,017 and ins
 
 **Q2:** Was this SNP called by bcftools? 
 
-**Hint** First make sure the BCF file has an index (`-r` needs it to jump to a position; `-f` overwrites an old index, so it is safe to run again), then look up the position:
+**Hint** First make sure the BCF file has an index (`-r` needs it to jump to a position; `-f` overwrites an old index, so it is safe to run again):
 
 ```bash
 bcftools index -f multi.filt.bcf
+```
+
+Then look up the position:
+
+```bash
 bcftools view -H -r 19:10001946 multi.filt.bcf
 ```
 
