@@ -179,6 +179,10 @@ gunzip Saccharomyces_cerevisiae.R64-1-1.dna.toplevel.fa.gz
 
 Start IGV by typing:
 
+```bash
+igv &
+```
+
 > 🖥️ **IGV in the codespace.** IGV is a desktop program, so here it opens on a **virtual desktop** in another browser tab. After typing the command:
 >
 > 1. Open the **Ports** tab next to the Terminal, find **IGV desktop (6080)** and click the globe icon 🌐.
@@ -193,10 +197,6 @@ Start IGV by typing:
 > - To keep IGV open, start a second Terminal with the **+** button at the top of the Terminal panel and type your commands there.
 
 
-
-```bash
-igv &
-```
 
 ### Load the reference genome
 

@@ -105,6 +105,10 @@ IGV_NOTE = (
     "\n\n> 🖥️ **IGV in the codespace.** IGV is a desktop program, so here it opens on a **virtual desktop** in another browser tab. After typing the command:\n>\n> 1. Open the **Ports** tab next to the Terminal, find **IGV desktop (6080)** and click the globe icon 🌐.\n> 2. A new tab opens with the word **noVNC** and a **Connect** button in the middle. **Click Connect.**\n> 3. Wait. IGV can take up to a minute to appear.\n>\n> To find your files in IGV's *Open* dialogs, go to `/home/manager/course_data/`.\n>\n> **Getting your Terminal prompt back.** While IGV runs, it prints messages in the Terminal, so the `manager ➜ ~ $` prompt can disappear. Press **Enter** to see the prompt again. If that doesn't work, do one of these:\n>\n> - Close IGV (*File → Exit*), or press **Ctrl+C** in the Terminal (Ctrl, also on a Mac). Both stop IGV.\n> - To keep IGV open, start a second Terminal with the **+** button at the top of the Terminal panel and type your commands there.\n\n"
 )
 
+# The command goes before the note (the original code cell is dropped below),
+# so students see what to type right after "Start IGV by typing:".
+IGV_START = "Start IGV by typing:\n\n```bash\nigv &\n```" + IGV_NOTE
+
 # Added for MD877717: zless shows only Ns at the start of mouse chr7, so give
 # commands that show the header, find the first real base and count N.
 F = "GRCm38.68.dna.toplevel.chr7.fa.gz"
@@ -334,7 +338,7 @@ FIXES = {
          "following questions:" + html_report_note("md5638_plot")),
     ],
     ("read_alignment", "visualisation"): [
-        ("Start IGV by typing:", "Start IGV by typing:" + IGV_NOTE),
+        ("Start IGV by typing:", IGV_START),
         (" You can find a copy of this tutorial in your manual.", ""),
     ],
     ("variant_calling", "index"): [
@@ -345,7 +349,7 @@ FIXES = {
         ("call varants against", "call variants against"),
     ],
     ("variant_calling", "visualisation"): [
-        ("Start IGV by typing:", "Start IGV by typing:" + IGV_NOTE),
+        ("Start IGV by typing:", IGV_START),
         ('Open the mouse reference genome"', "Open the mouse reference genome."),
         # IGV needs a .bai index next to the BAM; the original practical never makes one.
         ("Load the alignment file for the sample A_J (A_J.bam).",
@@ -371,7 +375,7 @@ FIXES = {
          "The variant calling module does not need anything from this page.\n"),
         ("In a web browser open the file called plots.html to view the QC information.",
          "Open the file `plot/index.html` to view the QC information." + html_report_note("plot")),
-        ("Start IGV by typing:", "Start IGV by typing:" + IGV_NOTE),
+        ("Start IGV by typing:", IGV_START),
     ],
 }
 
@@ -379,7 +383,10 @@ FIXES = {
 CODE_CELL_FIXES = {
     ("read_alignment", "index"): {"igv": "igv &"},
     ("variant_calling", "index"): {"igv": "igv &"},
-    ("variant_calling", "visualisation"): {"igv": "igv &"},
+    # The igv command is already in IGV_START on these pages, so drop the original cell.
+    ("variant_calling", "visualisation"): {"igv": "", "igv &": ""},
+    ("read_alignment", "visualisation"): {"igv": "", "igv &": ""},
+    ("read_alignment", "workflows"): {"igv": "", "igv &": ""},
     # Added for MD877717: FastQC is part of the QC section.
     ("data_formats", "index"): {"picard -h": "picard -h\nfastqc --version"},
     # The example scripts are not on the PATH, so run them from the current directory.
@@ -420,6 +427,8 @@ def convert(folder, module, title, pages):
                 continue
             if c["cell_type"] == "code" and src.strip() in code_fixes:
                 src = code_fixes[src.strip()]
+                if not src.strip():
+                    continue
             for old, new in GLOBAL:
                 src = src.replace(old, new)
             for k, (old, new) in enumerate(fixes):
