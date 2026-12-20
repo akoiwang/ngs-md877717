@@ -120,6 +120,33 @@ In plain words: *exclude (`-e`) the variants that passed, and show me the ts/tv 
 
 Does it fit what you found for the single sample?
 
+## Other variant callers, and germline vs somatic variants
+
+### Other variant callers
+
+`bcftools` is one of several widely used variant callers. They differ mainly in how they look at the reads:
+
+| Caller | How it works | Good to know |
+|---|---|---|
+| **bcftools mpileup + call** (today) | Looks at the pile of read bases at **each position** (a *pileup*) and works out the most likely genotype. Each candidate indel is tested on its own. | Fast, simple, few settings. Can struggle where several indels sit close together inside a repeat. |
+| **GATK HaplotypeCaller** | Finds "active regions" where reads disagree with the reference, **re-assembles the reads there into candidate haplotypes**, then re-aligns each read to those haplotypes before calling. | Better at indels and messy regions, because it does not trust the aligner's original placement. Slower. Part of the GATK "best practices" pipeline, with joint calling of many samples (GVCF). |
+| **FreeBayes** | Also haplotype-based: considers short stretches of sequence, not single positions. | Works for any ploidy (e.g. polyploid plants) and for pooled samples. |
+| **DeepVariant** (Google) | Turns the reads around each candidate site into an image and uses a trained neural network to decide the genotype. | Very accurate in benchmarks; models available for Illumina, PacBio and Nanopore reads. Needs more computing power. |
+| **Clair3**, **Sniffles**, **Manta**, **Delly** | Specialist tools: Clair3 for long reads; Sniffles, Manta and Delly for structural variants (large deletions, inversions, translocations). | Small-variant callers like bcftools are not designed to find large structural variants. |
+
+### Germline vs somatic variants
+
+- **Germline variants** are inherited. They are in every cell of the body, so in a diploid organism each one is present on one copy (heterozygous, about **50%** of reads) or on both copies (homozygous, about **100%** of reads).
+- **Somatic variants** arise during life in some cells only, for example in a tumour. They are not inherited and not in the rest of the body.
+
+**Today we did germline variant calling.** We called the genotypes of two inbred mouse strains (A_J and NZO), and the caller expects allele fractions close to 0%, 50% or 100%.
+
+Somatic variant calling (not covered today) is different:
+
+- **The allele fraction can be anything,** for example 5% or 20%. A tumour sample also contains normal cells, and a mutation may be in only one subclone of the tumour. A germline caller would dismiss many of these as errors.
+- **It needs a matched normal sample** (e.g. blood from the same patient). Variants found in both tumour and normal are germline and are removed; variants found only in the tumour are somatic.
+- **It uses specialised callers,** such as GATK **Mutect2**, **Strelka2** or **VarScan2**, often with a "panel of normals" to remove recurring artefacts, and usually deeper sequencing to detect low-fraction variants.
+
 Now continue to the next section of the tutorial: [Visualising variants](04_visualisation.md)
 
 ---
