@@ -62,7 +62,17 @@ Now we can filter our callset. In order to evaluate the quality, we will use bcf
 
 ```bash
 bcftools stats out.vcf | less
+```
+
+Press `q` to quit. Now keep only the lines about transitions and transversions:
+
+```bash
 bcftools stats out.vcf | grep TSTV
+```
+
+Finally, keep only the 5th column, which is the ts/tv ratio:
+
+```bash
 bcftools stats out.vcf | grep TSTV | cut -f5
 ```
 

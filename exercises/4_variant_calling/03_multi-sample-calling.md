@@ -74,9 +74,11 @@ Here are three lines from `multi.filt.bcf`, with the header line that names the 
 
 Inside each sample column:
 
-- `GT`, the genotype: `0/0` = both copies reference, `0/1` = one reference and one alternate (heterozygous), `1/1` = both copies alternate. `0` stands for the REF allele and `1` for the ALT allele.
-- `PL`, how unlikely each genotype is, for `0/0`, `0/1` and `1/1` in that order (Phred scale). The genotype with `0` is the most likely one, and is the GT that was called.
-- `AD`, the number of reads that support the REF allele and the ALT allele.
+- `GT`, the genotype (**the answer**): `0/0` = both copies reference, `0/1` = one reference and one alternate (heterozygous), `1/1` = both copies alternate. `0` stands for the REF allele and `1` for the ALT allele.
+- `AD`, the number of reads that support the REF allele and the ALT allele (**the evidence**).
+- `PL` (optional): the maths behind GT. It gives how *unlikely* each genotype is, for `0/0`, `0/1` and `1/1` in that order, so smaller = more likely. Shortcut: **find the 0**. That genotype is the one called in GT. The second-smallest number shows how sure the call is: `255,220,0` = very sure it is `1/1`; `41,0,24` = only fairly sure it is `0/1`.
+
+**GT and AD are enough to answer every question in this tutorial.**
 
 Reading the three lines:
 

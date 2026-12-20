@@ -210,11 +210,23 @@ picard MarkDuplicates
 
 Now run MarkDuplicates using the ‘I=’ option to specify the input BAM file and the ‘O=’ option to specify the output file (e.g. md5638.markdup.bam). You will also need to specify the duplication metrics output file using ‘M=’ (e.g. md5638.markdup.metrics).
 
-> ⚠️ If MarkDuplicates stops with `NullPointerException … getReadGroup() is null`, your BAM file has no read group (it was aligned without `-R`). Add one, then run MarkDuplicates again:
+> ⚠️ If MarkDuplicates stops with `NullPointerException … getReadGroup() is null`, your BAM file has no read group (it was aligned without `-R`). Add one, then run MarkDuplicates again.
+>
+> Add the read group (this writes a new file, `md5638.rg.bam`):
 >
 > ```bash
 > samtools addreplacerg -r '@RG\tID:md5638\tSM:md5638' -o md5638.rg.bam md5638.sorted.bam
+> ```
+>
+> Give the new file the old name, so the commands below still work:
+>
+> ```bash
 > mv md5638.rg.bam md5638.sorted.bam
+> ```
+>
+> Index it again:
+>
+> ```bash
 > samtools index md5638.sorted.bam
 > ```
 

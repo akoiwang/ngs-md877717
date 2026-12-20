@@ -127,11 +127,23 @@ What each part of the command above means:
 
 Other output types you will meet with `-O`: `v` = plain-text VCF, `z` = compressed VCF (`.vcf.gz`), `b` = compressed BCF (`.bcf`). To see all options, type `bcftools mpileup` with nothing after it, or `bcftools call -h`.
 
-The result of variant calling is a **VCF file** (Variant Call Format): a header of lines starting with `#`, then one line per variant. Here we write plain-text VCF so you can read it with `less`. In real projects it is good practice to store calls as **compressed BCF** (the binary version of VCF), which is smaller and faster, and to index it so tools can jump to a region:
+The result of variant calling is a **VCF file** (Variant Call Format): a header of lines starting with `#`, then one line per variant. Here we write plain-text VCF so you can read it with `less`. In real projects it is good practice to store calls as **compressed BCF** (the binary version of VCF), which is smaller and faster, and to index it so tools can jump to a region. For example:
+
+Call variants and write compressed BCF (`-Ob`):
 
 ```
 bcftools mpileup -a AD -f GRCm38_68.19.fa A_J.bam -Ou | bcftools call -mv -Ob -o out.bcf
+```
+
+Index it:
+
+```
 bcftools index out.bcf
+```
+
+Read it (BCF is binary, so use `bcftools view` rather than `less` alone):
+
+```
 bcftools view out.bcf | less -S
 ```
 

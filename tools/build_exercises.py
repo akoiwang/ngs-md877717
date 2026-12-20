@@ -77,6 +77,9 @@ FASTQC_SECTION = (
     "already exists, so make one first:\n\n"
     "```bash\n"
     "mkdir -p data/fastqc\n"
+    "```\n\n"
+    "Then run FastQC on both files:\n\n"
+    "```bash\n"
     "fastqc -t 2 -o data/fastqc data/13681_1#18_1.fastq.gz data/13681_1#18_2.fastq.gz\n"
     "```\n\n"
     "`-t 2` uses two CPU cores (one file each) and `-o` sets the output folder. This takes about a "
@@ -288,10 +291,17 @@ FIXES = {
          "(e.g. md5638.markdup.metrics).\n\n"
          "> ⚠️ If MarkDuplicates stops with `NullPointerException … getReadGroup() is null`, "
          "your BAM file has no read group (it was aligned without `-R`). Add one, then run "
-         "MarkDuplicates again:\n>\n"
+         "MarkDuplicates again.\n>\n"
+         "> Add the read group (this writes a new file, `md5638.rg.bam`):\n>\n"
          "> ```bash\n"
          "> samtools addreplacerg -r '@RG\\tID:md5638\\tSM:md5638' -o md5638.rg.bam md5638.sorted.bam\n"
+         "> ```\n>\n"
+         "> Give the new file the old name, so the commands below still work:\n>\n"
+         "> ```bash\n"
          "> mv md5638.rg.bam md5638.sorted.bam\n"
+         "> ```\n>\n"
+         "> Index it again:\n>\n"
+         "> ```bash\n"
          "> samtools index md5638.sorted.bam\n"
          "> ```"),
         # MD877717: explain the samtools sort options and point to the manual pages.
@@ -437,9 +447,13 @@ FIXES = {
          "starting with `#`, then one line per variant. Here we write plain-text VCF so you can read "
          "it with `less`. In real projects it is good practice to store calls as **compressed BCF** "
          "(the binary version of VCF), which is smaller and faster, and to index it so tools can jump "
-         "to a region:\n\n"
-         "```\nbcftools mpileup -a AD -f GRCm38_68.19.fa A_J.bam -Ou | bcftools call -mv -Ob -o out.bcf\n"
-         "bcftools index out.bcf\nbcftools view out.bcf | less -S\n```\n\n"
+         "to a region. For example:\n\n"
+         "Call variants and write compressed BCF (`-Ob`):\n\n"
+         "```\nbcftools mpileup -a AD -f GRCm38_68.19.fa A_J.bam -Ou | bcftools call -mv -Ob -o out.bcf\n```\n\n"
+         "Index it:\n\n"
+         "```\nbcftools index out.bcf\n```\n\n"
+         "Read it (BCF is binary, so use `bcftools view` rather than `less` alone):\n\n"
+         "```\nbcftools view out.bcf | less -S\n```\n\n"
          "With this data, `out.bcf` is about 108 kB and `out.vcf` about 478 kB. "
          "You will do this in the multi-sample section. For now, keep working with `out.vcf`.\n\n"
          "### Exercises\n\nLook at the content of the VCF file produced above"),
@@ -476,7 +490,7 @@ FIXES = {
         ('Filter the file `multi.bcf` using the same filters as the previous section and write the output to a BCF file called `multi.filt.bcf`.',
          "Filter the file `multi.bcf` using the same filters as the previous section and write the output to a BCF file called `multi.filt.bcf`. This is the same `bcftools filter` command as before: sites that fail are kept but labelled `LowQual` in the FILTER column, and sites that pass are labelled `PASS`.\n\n```bash\nbcftools filter -s LowQual -i'QUAL>=30 && AD[*:1]>=25' -g8 -G10 multi.bcf -Ob -o multi.filt.bcf\n```"),
         ('Now index the `multi.filt.bcf` file.',
-         'Now index the `multi.filt.bcf` file.\n\n```bash\nbcftools index multi.filt.bcf\n```\n\nTo look inside a BCF file, use `bcftools view` (it is binary, so `less` alone shows nonsense):\n\n```bash\nbcftools view multi.filt.bcf | less -S\n```\n\nEach variant line now has **two** genotype columns at the end, one for each mouse.\n\n### How to read a line\n\nHere are three lines from `multi.filt.bcf`, with the header line that names the columns. (The INFO column is long, so only some of its tags are shown here, and `…` marks the rest. Your numbers may differ slightly with a different bcftools version.)\n\n```\n#CHROM POS       ID  REF  ALT  QUAL     FILTER          INFO                                       FORMAT    A_J                   NZO_HlLtJ\n19     10001994  .   A    G    216.025  PASS            DP=141;…;AC=2;AN=4;DP4=32,38,35,36;MQ=60   GT:PL:AD  1/1:255,189,0:1,68    0/0:0,208,255:69,0\n19     10000105  .   T    G    94.0063  SnpGap          DP=68;…;AC=2;AN=4;DP4=15,20,10,16;MQ=58    GT:PL:AD  1/1:133,78,0:0,26     0/0:0,105,255:35,0\n19     10000125  .   T    G    101.226  LowQual;SnpGap  DP=71;…;AC=1;AN=4;DP4=19,31,4,3;MQ=53      GT:PL:AD  0/1:135,0,61:13,6     0/0:0,111,222:37,0\n```\n\n| Column | Meaning |\n|---|---|\n| `CHROM`, `POS` | chromosome and position of the variant |\n| `ID` | a known variant ID, e.g. from dbSNP; `.` = none |\n| `REF`, `ALT` | the reference base(s) and the alternate base(s) found in the reads |\n| `QUAL` | how confident the caller is that there is a variant here (Phred scale: 30 = 1 in 1,000 chance of being wrong) |\n| `FILTER` | `PASS`, or the name of each filter the site failed. `LowQual` = failed `QUAL>=30 && AD[*:1]>=25`; `SnpGap` = a SNP within 8 bp of an indel (the `-g8` option). These names are defined in the header: `bcftools view -h multi.filt.bcf \\| grep FILTER` |\n| `INFO` | information about the site, from **all** samples together. `DP` = total read depth; `DP4` = reads that are reference-forward, reference-reverse, alternate-forward, alternate-reverse; `MQ` = average mapping quality; `AN` = number of alleles in the called genotypes (2 mice × 2 copies = 4); `AC` = how many of those are the ALT allele |\n| `FORMAT` | the order of the values in each sample column: here `GT:PL:AD` |\n| `A_J`, `NZO_HlLtJ` | one column per sample, values in the `FORMAT` order |\n\nInside each sample column:\n\n- `GT`, the genotype: `0/0` = both copies reference, `0/1` = one reference and one alternate (heterozygous), `1/1` = both copies alternate. `0` stands for the REF allele and `1` for the ALT allele.\n- `PL`, how unlikely each genotype is, for `0/0`, `0/1` and `1/1` in that order (Phred scale). The genotype with `0` is the most likely one, and is the GT that was called.\n- `AD`, the number of reads that support the REF allele and the ALT allele.\n\nReading the three lines:\n\n1. **10001994, A → G, PASS.** A_J is `1/1` with 1 reference and 68 alternate reads: this mouse has G on both copies. NZO is `0/0` with 69 reference reads: it has the reference A. `AC=2` of `AN=4`: 2 of the 4 copies carry G. Because both mice were called together, we know NZO really is reference here, rather than just not covered.\n2. **10000105, T → G, SnpGap.** The call itself is strong (QUAL 94, 26 alternate reads in A_J), but it was flagged because it lies within 8 bp of an indel, where alignment errors are common.\n3. **10000125, T → G, LowQual;SnpGap.** It failed two filters: only 6 alternate reads (fewer than 25), and it is next to an indel. A_J is called `0/1` (heterozygous), which is unexpected in an inbred mouse: another sign this is probably not real.'),
+         'Now index the `multi.filt.bcf` file.\n\n```bash\nbcftools index multi.filt.bcf\n```\n\nTo look inside a BCF file, use `bcftools view` (it is binary, so `less` alone shows nonsense):\n\n```bash\nbcftools view multi.filt.bcf | less -S\n```\n\nEach variant line now has **two** genotype columns at the end, one for each mouse.\n\n### How to read a line\n\nHere are three lines from `multi.filt.bcf`, with the header line that names the columns. (The INFO column is long, so only some of its tags are shown here, and `…` marks the rest. Your numbers may differ slightly with a different bcftools version.)\n\n```\n#CHROM POS       ID  REF  ALT  QUAL     FILTER          INFO                                       FORMAT    A_J                   NZO_HlLtJ\n19     10001994  .   A    G    216.025  PASS            DP=141;…;AC=2;AN=4;DP4=32,38,35,36;MQ=60   GT:PL:AD  1/1:255,189,0:1,68    0/0:0,208,255:69,0\n19     10000105  .   T    G    94.0063  SnpGap          DP=68;…;AC=2;AN=4;DP4=15,20,10,16;MQ=58    GT:PL:AD  1/1:133,78,0:0,26     0/0:0,105,255:35,0\n19     10000125  .   T    G    101.226  LowQual;SnpGap  DP=71;…;AC=1;AN=4;DP4=19,31,4,3;MQ=53      GT:PL:AD  0/1:135,0,61:13,6     0/0:0,111,222:37,0\n```\n\n| Column | Meaning |\n|---|---|\n| `CHROM`, `POS` | chromosome and position of the variant |\n| `ID` | a known variant ID, e.g. from dbSNP; `.` = none |\n| `REF`, `ALT` | the reference base(s) and the alternate base(s) found in the reads |\n| `QUAL` | how confident the caller is that there is a variant here (Phred scale: 30 = 1 in 1,000 chance of being wrong) |\n| `FILTER` | `PASS`, or the name of each filter the site failed. `LowQual` = failed `QUAL>=30 && AD[*:1]>=25`; `SnpGap` = a SNP within 8 bp of an indel (the `-g8` option). These names are defined in the header: `bcftools view -h multi.filt.bcf \\| grep FILTER` |\n| `INFO` | information about the site, from **all** samples together. `DP` = total read depth; `DP4` = reads that are reference-forward, reference-reverse, alternate-forward, alternate-reverse; `MQ` = average mapping quality; `AN` = number of alleles in the called genotypes (2 mice × 2 copies = 4); `AC` = how many of those are the ALT allele |\n| `FORMAT` | the order of the values in each sample column: here `GT:PL:AD` |\n| `A_J`, `NZO_HlLtJ` | one column per sample, values in the `FORMAT` order |\n\nInside each sample column:\n\n- `GT`, the genotype (**the answer**): `0/0` = both copies reference, `0/1` = one reference and one alternate (heterozygous), `1/1` = both copies alternate. `0` stands for the REF allele and `1` for the ALT allele.\n- `AD`, the number of reads that support the REF allele and the ALT allele (**the evidence**).\n- `PL` (optional): the maths behind GT. It gives how *unlikely* each genotype is, for `0/0`, `0/1` and `1/1` in that order, so smaller = more likely. Shortcut: **find the 0**. That genotype is the one called in GT. The second-smallest number shows how sure the call is: `255,220,0` = very sure it is `1/1`; `41,0,24` = only fairly sure it is `0/1`.\n\n**GT and AD are enough to answer every question in this tutorial.**\n\nReading the three lines:\n\n1. **10001994, A → G, PASS.** A_J is `1/1` with 1 reference and 68 alternate reads: this mouse has G on both copies. NZO is `0/0` with 69 reference reads: it has the reference A. `AC=2` of `AN=4`: 2 of the 4 copies carry G. Because both mice were called together, we know NZO really is reference here, rather than just not covered.\n2. **10000105, T → G, SnpGap.** The call itself is strong (QUAL 94, 26 alternate reads in A_J), but it was flagged because it lies within 8 bp of an indel, where alignment errors are common.\n3. **10000125, T → G, LowQual;SnpGap.** It failed two filters: only 6 alternate reads (fewer than 25), and it is next to an indel. A_J is called `0/1` (heterozygous), which is unexpected in an inbred mouse: another sign this is probably not real.'),
         ('**Q1:** What is the ts/tv of the raw calls and of the filtered set?',
          '**Q1:** What is the ts/tv of the raw calls and of the filtered set? Run these two commands one at a time.\n\n**All calls (the raw set):**\n\n```bash\nbcftools stats multi.filt.bcf | grep TSTV | cut -f5\n```\n\nIn plain words: *count the transitions and transversions in every variant in the file, whether it passed the filters or not, and show me the ts/tv ratio.* `multi.filt.bcf` still holds every call (failed ones are only labelled), so this is the raw set.\n\n**Only the calls that passed the filters:**\n\n```bash\nbcftools stats -i \'FILTER="PASS"\' multi.filt.bcf | grep TSTV | cut -f5\n```\n\nIn plain words: *do the same, but include (`-i`) only the variants whose FILTER column says `PASS`.*\n\nIn both commands, the part after `bcftools stats` is the same: `grep TSTV` keeps only the lines about transitions and transversions, and `cut -f5` takes the 5th column of those lines, which is the ts/tv ratio.\n\nHow do the two numbers compare, and how do they compare with the single-sample results?'),
         ('**Q2:** What is the ts/tv of the removed sites?',
@@ -527,6 +541,15 @@ CODE_CELL_FIXES = {
     ("variant_calling", "index"): {"igv": "igv &"},
     # The igv command is already in IGV_START on these pages, so drop the original cell.
     ("variant_calling", "visualisation"): {"igv": "", "igv &": ""},
+    # MD877717: one command per box, with a line saying what each step adds.
+    ("variant_calling", "filtering"): {
+        "bcftools stats out.vcf | less\nbcftools stats out.vcf | grep TSTV\nbcftools stats out.vcf | grep TSTV | cut -f5":
+        "bcftools stats out.vcf | less\n```\n\n"
+        "Press `q` to quit. Now keep only the lines about transitions and transversions:\n\n"
+        "```bash\nbcftools stats out.vcf | grep TSTV\n```\n\n"
+        "Finally, keep only the 5th column, which is the ts/tv ratio:\n\n"
+        "```bash\nbcftools stats out.vcf | grep TSTV | cut -f5",
+    },
     ("read_alignment", "visualisation"): {"igv": "", "igv &": ""},
     ("read_alignment", "workflows"): {"igv": "", "igv &": ""},
     # Added for MD877717: FastQC is part of the QC section.

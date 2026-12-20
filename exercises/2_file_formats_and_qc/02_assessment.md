@@ -67,6 +67,11 @@ We will check the raw reads in `data/13681_1#18_1.fastq.gz` and `data/13681_1#18
 
 ```bash
 mkdir -p data/fastqc
+```
+
+Then run FastQC on both files:
+
+```bash
 fastqc -t 2 -o data/fastqc data/13681_1#18_1.fastq.gz data/13681_1#18_2.fastq.gz
 ```
 
