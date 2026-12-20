@@ -233,6 +233,12 @@ FIXES = {
          "The final command should launch the genome viewer IGV." + IGV_NOTE),
     ],
     ("read_alignment", "alignment"): [
+        # MD877717: "the output" was unclear (stats file and plot folder); name the file.
+        ("Now look at the output and answer the following questions:",
+         "Q4–Q8 use the text file `md5638.markdup.stats` (the output of `samtools stats`). "
+         "The summary numbers are on the lines starting with `SN`. Show only those lines:\n\n"
+         "```bash\ngrep ^SN md5638.markdup.stats | cut -f 2-\n```\n\n"
+         "Use them to answer the following questions:"),
         # MD877717: Q3 hint (where to look in the wide metrics table, how to count reads).
         ("was the percent duplication?__",
          "was the percent duplication?__\n\n"

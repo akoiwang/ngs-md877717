@@ -261,7 +261,13 @@ plot-bamstats -p md5638_plot/ md5638.markdup.stats
 
 ## Exercises
 
-Now look at the output and answer the following questions:
+Q4–Q8 use the text file `md5638.markdup.stats` (the output of `samtools stats`). The summary numbers are on the lines starting with `SN`. Show only those lines:
+
+```bash
+grep ^SN md5638.markdup.stats | cut -f 2-
+```
+
+Use them to answer the following questions:
 
 __Q4: What is the total number of reads?__
 
