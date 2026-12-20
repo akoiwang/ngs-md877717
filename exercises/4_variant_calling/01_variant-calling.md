@@ -63,9 +63,9 @@ The columns are: chromosome, position, reference base, read depth, read bases (d
 > | 3 | `G` | the reference base at this position |
 > | 4 | `14` | read depth: 14 reads cover this position |
 > | 5 | `,$..T.,.,.,...^],` | one symbol per read: what each of the 14 reads has here |
-> | 6 | `?@@4D5>>>>>>>>` | the base quality of each of those 14 bases |
+> | 6 | `?@@4D5>>>>>>>>` | the base quality of each of those 14 bases, in Phred+33 (as in FASTQ): ASCII code − 33, so `?` (63) = Q30 |
 >
-> In column 5, `.` = same as the reference on a forward read, `,` = same as the reference on a reverse read, and `T` = this read has a **T** instead of the G (upper case = forward read, lower case `t` = reverse read). `$` after a symbol means that read ends here; `^` means a read starts here, and the character right after `^` (here `]`) is its mapping quality, not a base. So this line has 13 reads that agree with the reference G and 1 forward read with a T, probably a sequencing error.
+> In column 5, `.` = same as the reference on a forward read, `,` = same as the reference on a reverse read, and `T` = this read has a **T** instead of the G (upper case = forward read, lower case `t` = reverse read). `$` after a symbol means that read ends here; `^` means a read starts here, and the character right after `^` (here `]`) is its mapping quality, not a base. It uses the same Phred+33 code: `]` is ASCII 93, so MAPQ = 93 − 33 = 60. So this line has 13 reads that agree with the reference G and 1 forward read with a T, probably a sequencing error.
 >
 > `less -S` cuts long lines at the edge of the screen. Press the right arrow key to see the rest of a line.
 
