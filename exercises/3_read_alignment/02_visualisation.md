@@ -10,7 +10,13 @@ Integrative Genome Viewer (IGV) [http://www.broadinstitute.org/igv/](http://www.
 
 Start IGV by typing:
 
-> 🖥️ **IGV in the codespace.** IGV is a desktop program, so here it opens on a **virtual desktop** in another browser tab. After typing the command, open the **Ports** tab next to the Terminal, find **IGV desktop (6080)**, click the globe icon 🌐, then click **Connect**. IGV can take up to a minute to appear. To find your files in IGV's *Open* dialogs, go to `/home/manager/course_data/`.
+> 🖥️ **IGV in the codespace.** IGV is a desktop program, so here it opens on a **virtual desktop** in another browser tab. After typing the command:
+>
+> 1. Open the **Ports** tab next to the Terminal, find **IGV desktop (6080)** and click the globe icon 🌐.
+> 2. A new tab opens with the word **noVNC** and a **Connect** button in the middle. **Click Connect.**
+> 3. Wait. IGV can take up to a minute to appear.
+>
+> To find your files in IGV's *Open* dialogs, go to `/home/manager/course_data/`.
 
 
 

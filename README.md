@@ -65,6 +65,15 @@ cd /workspaces/ngs-md877717 && git pull && bash .devcontainer/setup.sh && cd ~
 - `setup.sh` copies the data for any new module into `~/course_data` (up to about a minute for a large module). Data you already have is not touched.
 - You're done when you see `Setup finished` and the prompt `manager ➜ ~ $` again.
 
+**A pop-up may ask you to rebuild the container.** Click **Rebuild**. It takes 2–5 minutes, like the first setup.
+
+| Rebuilding… | Folder |
+|---|---|
+| **wipes and replaces with a clean copy** | `~/course_data` (`/home/manager/course_data`): the course data, and any files you made in it |
+| **leaves untouched** | `/workspaces/ngs-md877717`: anything you saved here is kept |
+
+If you made files in `~/course_data` that you want to keep, copy them to `/workspaces/ngs-md877717` before you click Rebuild.
+
 If `git pull` says *Your local changes … would be overwritten*, you edited an exercise page. Run `cd /workspaces/ngs-md877717 && git checkout -- . && cd ~` and then the update command again. This resets only the exercise pages, not your files in `~/course_data`.
 
 If the new module still doesn't appear on the *Welcome* page, close that tab and reopen `exercises/START_HERE.md` from the file explorer (C below).
