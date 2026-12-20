@@ -50,6 +50,40 @@ bcftools view multi.filt.bcf | less -S
 
 Each variant line now has **two** genotype columns at the end, one for each mouse.
 
+### How to read a line
+
+Here are three lines from `multi.filt.bcf`, with the header line that names the columns. (The INFO column is long, so only some of its tags are shown here, and `…` marks the rest. Your numbers may differ slightly with a different bcftools version.)
+
+```
+#CHROM POS       ID  REF  ALT  QUAL     FILTER          INFO                                       FORMAT    A_J                   NZO_HlLtJ
+19     10001994  .   A    G    216.025  PASS            DP=141;…;AC=2;AN=4;DP4=32,38,35,36;MQ=60   GT:PL:AD  1/1:255,189,0:1,68    0/0:0,208,255:69,0
+19     10000105  .   T    G    94.0063  SnpGap          DP=68;…;AC=2;AN=4;DP4=15,20,10,16;MQ=58    GT:PL:AD  1/1:133,78,0:0,26     0/0:0,105,255:35,0
+19     10000125  .   T    G    101.226  LowQual;SnpGap  DP=71;…;AC=1;AN=4;DP4=19,31,4,3;MQ=53      GT:PL:AD  0/1:135,0,61:13,6     0/0:0,111,222:37,0
+```
+
+| Column | Meaning |
+|---|---|
+| `CHROM`, `POS` | chromosome and position of the variant |
+| `ID` | a known variant ID, e.g. from dbSNP; `.` = none |
+| `REF`, `ALT` | the reference base(s) and the alternate base(s) found in the reads |
+| `QUAL` | how confident the caller is that there is a variant here (Phred scale: 30 = 1 in 1,000 chance of being wrong) |
+| `FILTER` | `PASS`, or the name of each filter the site failed. `LowQual` = failed `QUAL>=30 && AD[*:1]>=25`; `SnpGap` = a SNP within 8 bp of an indel (the `-g8` option). These names are defined in the header: `bcftools view -h multi.filt.bcf \| grep FILTER` |
+| `INFO` | information about the site, from **all** samples together. `DP` = total read depth; `DP4` = reads that are reference-forward, reference-reverse, alternate-forward, alternate-reverse; `MQ` = average mapping quality; `AN` = number of alleles in the called genotypes (2 mice × 2 copies = 4); `AC` = how many of those are the ALT allele |
+| `FORMAT` | the order of the values in each sample column: here `GT:PL:AD` |
+| `A_J`, `NZO_HlLtJ` | one column per sample, values in the `FORMAT` order |
+
+Inside each sample column:
+
+- `GT`, the genotype: `0/0` = both copies reference, `0/1` = one reference and one alternate (heterozygous), `1/1` = both copies alternate. `0` stands for the REF allele and `1` for the ALT allele.
+- `PL`, how unlikely each genotype is, for `0/0`, `0/1` and `1/1` in that order (Phred scale). The genotype with `0` is the most likely one, and is the GT that was called.
+- `AD`, the number of reads that support the REF allele and the ALT allele.
+
+Reading the three lines:
+
+1. **10001994, A → G, PASS.** A_J is `1/1` with 1 reference and 68 alternate reads: this mouse has G on both copies. NZO is `0/0` with 69 reference reads: it has the reference A. `AC=2` of `AN=4`: 2 of the 4 copies carry G. Because both mice were called together, we know NZO really is reference here, rather than just not covered.
+2. **10000105, T → G, SnpGap.** The call itself is strong (QUAL 94, 26 alternate reads in A_J), but it was flagged because it lies within 8 bp of an indel, where alignment errors are common.
+3. **10000125, T → G, LowQual;SnpGap.** It failed two filters: only 6 alternate reads (fewer than 25), and it is next to an indel. A_J is called `0/1` (heterozygous), which is unexpected in an inbred mouse: another sign this is probably not real.
+
 ## Exercises
 
 **Q1:** What is the ts/tv of the raw calls and of the filtered set? `multi.filt.bcf` still contains every call, so the whole file is the raw set, and `FILTER="PASS"` selects the filtered set:
