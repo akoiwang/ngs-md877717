@@ -106,9 +106,36 @@ bcftools mpileup -a ?
 
 Now let's run the variant calling again, this time adding the `-a AD` option. We will also add the `-Ou` option so that it streams a binary uncompressed BCF into call. This is to avoid the unnecessary CPU overhead of formatting the internal binary format to plain text VCF only to be immediately formatted back to the internal binary format again.
 
+What each part of the command below means:
+
+| Part | Meaning |
+|---|---|
+| `bcftools mpileup` | look at all reads at each position and work out how likely each genotype is |
+| `-a AD` | also write the **AD** tag (allelic depth): how many reads support the reference and the alternate allele |
+| `-f GRCm38_68.19.fa` | the reference genome (fasta) the reads were aligned to |
+| `A_J.bam` | the input alignments |
+| `-Ou` | output type `u` = uncompressed BCF, the fastest format to pass through a pipe |
+| `\|` | pipe: send that output straight into the next command |
+| `bcftools call` | decide, from those likelihoods, which positions are variants and what the genotype is |
+| `-m` | use the multiallelic caller (the standard calling model) |
+| `-v` | write variant sites only, not every position |
+| `-o out.vcf` | the output file |
+
+Other output types you will meet with `-O`: `v` = plain-text VCF, `z` = compressed VCF (`.vcf.gz`), `b` = compressed BCF (`.bcf`). To see all options, type `bcftools mpileup` with nothing after it, or `bcftools call -h`.
+
 ```bash
 bcftools mpileup -a AD -f GRCm38_68.19.fa A_J.bam -Ou | bcftools call -mv -o out.vcf
 ```
+
+The result of variant calling is a **VCF file** (Variant Call Format): a header of lines starting with `#`, then one line per variant. Here we write plain-text VCF so you can read it with `less`. In real projects it is good practice to store calls as **compressed BCF** (the binary version of VCF), which is smaller and faster, and to index it so tools can jump to a region:
+
+```
+bcftools mpileup -a AD -f GRCm38_68.19.fa A_J.bam -Ou | bcftools call -mv -Ob -o out.bcf
+bcftools index out.bcf
+bcftools view out.bcf | less -S
+```
+
+With this data, `out.bcf` is about 108 kB and `out.vcf` about 478 kB. You will do this in the multi-sample section. For now, keep working with `out.vcf`.
 
 ### Exercises
 

@@ -405,6 +405,35 @@ FIXES = {
          "The final command should launch the genome viewer IGV." + IGV_NOTE),
     ],
     ("variant_calling", "variant-calling"): [
+        # MD877717: spell out every option of the main calling command, and recap VCF vs BCF.
+        ("formatted back to the internal binary format again.",
+         "formatted back to the internal binary format again.\n\n"
+         "What each part of the command below means:\n\n"
+         "| Part | Meaning |\n|---|---|\n"
+         "| `bcftools mpileup` | look at all reads at each position and work out how likely each genotype is |\n"
+         "| `-a AD` | also write the **AD** tag (allelic depth): how many reads support the reference and the alternate allele |\n"
+         "| `-f GRCm38_68.19.fa` | the reference genome (fasta) the reads were aligned to |\n"
+         "| `A_J.bam` | the input alignments |\n"
+         "| `-Ou` | output type `u` = uncompressed BCF, the fastest format to pass through a pipe |\n"
+         "| `\\|` | pipe: send that output straight into the next command |\n"
+         "| `bcftools call` | decide, from those likelihoods, which positions are variants and what the genotype is |\n"
+         "| `-m` | use the multiallelic caller (the standard calling model) |\n"
+         "| `-v` | write variant sites only, not every position |\n"
+         "| `-o out.vcf` | the output file |\n\n"
+         "Other output types you will meet with `-O`: `v` = plain-text VCF, `z` = compressed VCF (`.vcf.gz`), "
+         "`b` = compressed BCF (`.bcf`). To see all options, type `bcftools mpileup` with nothing after it, "
+         "or `bcftools call -h`."),
+        ("### Exercises\n\nLook at the content of the VCF file produced above",
+         "The result of variant calling is a **VCF file** (Variant Call Format): a header of lines "
+         "starting with `#`, then one line per variant. Here we write plain-text VCF so you can read "
+         "it with `less`. In real projects it is good practice to store calls as **compressed BCF** "
+         "(the binary version of VCF), which is smaller and faster, and to index it so tools can jump "
+         "to a region:\n\n"
+         "```\nbcftools mpileup -a AD -f GRCm38_68.19.fa A_J.bam -Ou | bcftools call -mv -Ob -o out.bcf\n"
+         "bcftools index out.bcf\nbcftools view out.bcf | less -S\n```\n\n"
+         "With this data, `out.bcf` is about 108 kB and `out.vcf` about 478 kB. "
+         "You will do this in the multi-sample section. For now, keep working with `out.vcf`.\n\n"
+         "### Exercises\n\nLook at the content of the VCF file produced above"),
         # MD877717: worked example of one pileup line (a real line from A_J.bam, not the Q1 site).
         ("deleted bases are represented by asterisk *.",
          "deleted bases are represented by asterisk *.\n\n"
