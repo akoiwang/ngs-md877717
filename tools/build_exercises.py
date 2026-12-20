@@ -349,6 +349,16 @@ FIXES = {
          "following questions:" + html_report_note("md5638_plot")),
     ],
     ("read_alignment", "visualisation"): [
+        # MD877717: send students to the sequenced region straight after loading the BAM;
+        # the sections below then explain what they see and how to move around.
+        ("must be in the same directory for IGV to load them properly.",
+         "must be in the same directory for IGV to load them properly.\n\n"
+         "**Now go straight to the region our reads come from: click in the search box on the "
+         "toolbar at the top, type `chr7:87480000-87485000` and click ' _Go_ '.**\n\n"
+         "You should now see a coverage track and many reads. This region is around the *Tyr* "
+         "gene. Our reads come only from a small part of chromosome 7 around here, so most of the "
+         "genome looks empty. The sections below explain what you are looking at and how to "
+         "move around in IGV."),
         # Old IGV "Load Genome From Server" screenshots; replaced by tools/images/ ones in GLOBAL.
         ('![IGV - loading the mouse genome](images/load-mouse-ref.png "IGV - loading the mouse genome")', ""),
         ('![IGV - list of available genomes](images/mouse-ref-dialog.png "IGV - list of available genomes")', ""),

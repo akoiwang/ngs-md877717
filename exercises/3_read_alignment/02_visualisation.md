@@ -127,6 +127,10 @@ IGV can be used to visualise many different types of data, including read alignm
 
 **Note:** BAM files and their corresponding index files must be in the same directory for IGV to load them properly.
 
+**Now go straight to the region our reads come from: click in the search box on the toolbar at the top, type `chr7:87480000-87485000` and click ' _Go_ '.**
+
+You should now see a coverage track and many reads. This region is around the *Tyr* gene. Our reads come only from a small part of chromosome 7 around here, so most of the genome looks empty. The sections below explain what you are looking at and how to move around in IGV.
+
 For each read alignment, a major track will appear containing two minor tracks for that sample: 
 
 * coverage information 
