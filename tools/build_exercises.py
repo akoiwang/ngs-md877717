@@ -233,6 +233,32 @@ FIXES = {
          "The final command should launch the genome viewer IGV." + IGV_NOTE),
     ],
     ("read_alignment", "alignment"): [
+        # MD877717: the original says "you can use this command:" but gives none, and the
+        # index check had no command. Add cd + ls with what students should see.
+        ("Go to the `~/course_data/read_alignment/data/Exercise1/fastq/` directory - you can use "
+         "this command: ",
+         "First, look at the reads you will align. Go to the `Exercise1/fastq` directory and list "
+         "the files:\n\n```bash\ncd ~/course_data/read_alignment/data/Exercise1/fastq/\n```\n\n"
+         "```bash\nls\n```\n\nYou should see two files:\n\n"
+         "```\nmd5638a_7_87000000_R1.fastq.gz  md5638a_7_87000000_R2.fastq.gz\n```\n\n"
+         "These are paired-end reads from the mouse embryo md5638. `R1` holds read 1 of each pair "
+         "and `R2` holds read 2. `7_87000000` means the reads come from chromosome 7 around "
+         "position 87,000,000, where the *Tyr* gene is.\n\n"
+         "Before aligning, the reference genome needs an index. Go back to the `ref` directory:"
+         "\n\n```bash\ncd ~/course_data/read_alignment/data/ref\n```"),
+        ("You should check for the presencen of fasta indexes for the genome in the 'ref' "
+         "directory:",
+         "Check whether the genome already has BWA index files:\n\n```bash\nls\n```\n\n"
+         "For now you see only the two `.fa.gz` files: there is no index yet. "
+         "BWA index files have the same name as the genome plus `.amb`, `.ann`, `.bwt`, `.pac` "
+         "and `.sa`:"),
+        ("Now navigate to the directory containing the fastq files that you will align agains "
+         "the reference:",
+         "Indexing chromosome 7 takes a few minutes. When the prompt comes back, run `ls` again. "
+         "You should now see five new files next to `GRCm38.68.dna.toplevel.chr7.fa.gz`, ending "
+         "in `.amb`, `.ann`, `.bwt`, `.pac` and `.sa`.\n\n"
+         "Now navigate to the directory containing the fastq files that you will align against "
+         "the reference:"),
         ("__Q1: What is the length of chromosome 7 of the mouse genome? (Hint: Look at the fasta header for chromosome 7)__",
          "__Q1: What is the length of chromosome 7 of the mouse genome? (Hint: Look at the fasta header for chromosome 7)__" + FASTA_EXPLORE),
         # MD877717: list the folder first, then point out the mouse file; "raw" removed

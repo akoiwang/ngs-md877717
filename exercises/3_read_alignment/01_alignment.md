@@ -87,9 +87,37 @@ Does the first number match the length in the header? What fraction of chromosom
 
 ## Align the data with bwa
 
-Go to the `~/course_data/read_alignment/data/Exercise1/fastq/` directory - you can use this command: 
+First, look at the reads you will align. Go to the `Exercise1/fastq` directory and list the files:
 
-Similar to a BAM file, to allow fast retrieval of data, an index file is often required. You should check for the presencen of fasta indexes for the genome in the 'ref' directory:
+```bash
+cd ~/course_data/read_alignment/data/Exercise1/fastq/
+```
+
+```bash
+ls
+```
+
+You should see two files:
+
+```
+md5638a_7_87000000_R1.fastq.gz  md5638a_7_87000000_R2.fastq.gz
+```
+
+These are paired-end reads from the mouse embryo md5638. `R1` holds read 1 of each pair and `R2` holds read 2. `7_87000000` means the reads come from chromosome 7 around position 87,000,000, where the *Tyr* gene is.
+
+Before aligning, the reference genome needs an index. Go back to the `ref` directory:
+
+```bash
+cd ~/course_data/read_alignment/data/ref
+```
+
+Similar to a BAM file, to allow fast retrieval of data, an index file is often required. Check whether the genome already has BWA index files:
+
+```bash
+ls
+```
+
+For now you see only the two `.fa.gz` files: there is no index yet. BWA index files have the same name as the genome plus `.amb`, `.ann`, `.bwt`, `.pac` and `.sa`:
 
 ``GRCm38.68.dna.toplevel.chr7.fa.gz.amb ... GRCm38.68.dna.toplevel.chr7.fa.gz.sa``
 
@@ -101,7 +129,9 @@ To create these index files for the reference, run the indexing with the command
 bwa index GRCm38.68.dna.toplevel.chr7.fa.gz 
 ```
 
-Now navigate to the directory containing the fastq files that you will align agains the reference:
+Indexing chromosome 7 takes a few minutes. When the prompt comes back, run `ls` again. You should now see five new files next to `GRCm38.68.dna.toplevel.chr7.fa.gz`, ending in `.amb`, `.ann`, `.bwt`, `.pac` and `.sa`.
+
+Now navigate to the directory containing the fastq files that you will align against the reference:
 
 ```bash
 cd ../Exercise1/fastq
