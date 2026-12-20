@@ -50,6 +50,17 @@ Each line corresponds to a position on the genome.
 
 The columns are: chromosome, position, reference base, read depth, read bases (dot . and comma , indicate match on the forward and on the reverse strand; ACGTN and acgtn a mismatch on the forward and the reverse strand) and the final column is the base qualities encoded into characters. The caret symbol ^ marks the start of a read (followed by the mapping quality encoded as an ASCII character), the dollar sign $ the end of a read, deleted bases are represented by asterisk *.
 
+This output can be used for a simple consensus calling. One rarely needs this type of output. Instead, for a more sophisticated variant calling method, see the next section.
+
+### Exercises
+Look at the output from the `mpileup` command above and answer the following questions.
+
+**Q1:** What is the read depth at position 10001994? (Rather than scrolling to the position, use the substring searching capabilities of less: press /, then type 10001994 followed by enter to find the position.)
+
+**Q2:** What is the reference allele and the alternate allele at position 10001994? 
+
+**Q3:** How many reads call the reference allele at position 10001994 and how many reads call the alternate allele at position 10001994?
+
 > 💡 **How to read one line.** Here is a real line from this file:
 >
 > ```
@@ -68,17 +79,6 @@ The columns are: chromosome, position, reference base, read depth, read bases (d
 > In column 5, `.` = same as the reference on a forward read, `,` = same as the reference on a reverse read, and `T` = this read has a **T** instead of the G (upper case = forward read, lower case `t` = reverse read). `$` after a symbol means that read ends here; `^` means a read starts here, and the character right after `^` (here `]`) is its mapping quality, not a base. It uses the same Phred+33 code: `]` is ASCII 93, so MAPQ = 93 − 33 = 60. So this line has 13 reads that agree with the reference G and 1 forward read with a T, probably a sequencing error.
 >
 > `less -S` cuts long lines at the edge of the screen. Press the right arrow key to see the rest of a line.
-
-This output can be used for a simple consensus calling. One rarely needs this type of output. Instead, for a more sophisticated variant calling method, see the next section.
-
-### Exercises
-Look at the output from the `mpileup` command above and answer the following questions.
-
-**Q1:** What is the read depth at position 10001994? (Rather than scrolling to the position, use the substring searching capabilities of less: press /, then type 10001994 followed by enter to find the position.)
-
-**Q2:** What is the reference allele and the alternate allele at position 10001994? 
-
-**Q3:** How many reads call the reference allele at position 10001994 and how many reads call the alternate allele at position 10001994?
 
 ## Generating genotype likelihoods and calling variants
 

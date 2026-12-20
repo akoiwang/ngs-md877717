@@ -434,9 +434,9 @@ FIXES = {
          "With this data, `out.bcf` is about 108 kB and `out.vcf` about 478 kB. "
          "You will do this in the multi-sample section. For now, keep working with `out.vcf`.\n\n"
          "### Exercises\n\nLook at the content of the VCF file produced above"),
-        # MD877717: worked example of one pileup line (a real line from A_J.bam, not the Q1 site).
-        ("deleted bases are represented by asterisk *.",
-         "deleted bases are represented by asterisk *.\n\n"
+        # MD877717: worked example of one pileup line (a real line from A_J.bam, not the Q1 site), after Q3.
+        ("call the alternate allele at position 10001994?",
+         "call the alternate allele at position 10001994?\n\n"
          "> 💡 **How to read one line.** Here is a real line from this file:\n>\n"
          "> ```\n> 19   10314027   G   14   ,$..T.,.,.,...^],   ?@@4D5>>>>>>>>\n> ```\n>\n"
          "> | Column | Value | Meaning |\n> |---|---|---|\n"
