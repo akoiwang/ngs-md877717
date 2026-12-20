@@ -2,7 +2,9 @@
 > This page is a guide to read, not a notebook: nothing on it can be run, and there are no Run buttons like in Colab.
 > Commands are shown in grey boxes. Typing them yourself is the best way to learn.
 
-# NGS Workflows
+# NGS Workflows (optional)
+
+> ⭐ **This section is optional.** Do it if you finish [Performing read alignment](01_alignment.md) and [Alignment visualisation](02_visualisation.md) early, or at home. The variant calling module does not need anything from this page.
 
 A typical NGS experiment involves more than one sample, potential 10's or 100's of samples. During the experiment, a sample may be split across multiple libraries and and a library may be split across multiple sequencing runs (lanes). For example, you may have to increase the number of runs for a specific sample to increase the read-depth (sequencing volume), so you have to prepare multiple libraries.
 

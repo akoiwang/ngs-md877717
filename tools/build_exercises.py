@@ -363,6 +363,12 @@ FIXES = {
         (" For the answers to the exercises in this tutorial please visit [answers](answers.ipynb).", ""),
     ],
     ("read_alignment", "workflows"): [
+        # MD877717: make it clear at the top that this page is optional.
+        ("# NGS Workflows\n",
+         "# NGS Workflows (optional)\n\n"
+         "> ⭐ **This section is optional.** Do it if you finish [Performing read alignment](01_alignment.md) "
+         "and [Alignment visualisation](02_visualisation.md) early, or at home. "
+         "The variant calling module does not need anything from this page.\n"),
         ("In a web browser open the file called plots.html to view the QC information.",
          "Open the file `plot/index.html` to view the QC information." + html_report_note("plot")),
         ("Start IGV by typing:", "Start IGV by typing:" + IGV_NOTE),
