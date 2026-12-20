@@ -496,6 +496,12 @@ FIXES = {
         # The BAM and BCF name the chromosome "19", not "chr19".
         ("bcftools view -H -r chr19:10001946 multi.filt.bcf",
          "bcftools view -H -r 19:10001946 multi.filt.bcf"),
+        # MD877717: -r needs an index; -f makes it safe to run even if the index already exists.
+        ("**Hint** Use `bcftools view -H -r 19:10001946 multi.filt.bcf` to verify",
+         "**Hint** First make sure the BCF file has an index (`-r` needs it to jump to a position; "
+         "`-f` overwrites an old index, so it is safe to run again), then look up the position:\n\n"
+         "```bash\nbcftools index -f multi.filt.bcf\nbcftools view -H -r 19:10001946 multi.filt.bcf\n```\n\n"
+         "`-H` hides the header, so you see only the variant line (or nothing, if no variant was called there)."),
     ],
     ("variant_calling", "annotation"): [
         (" For the answers to the exercises in this tutorial please visit [answers](answers.ipynb).", ""),
