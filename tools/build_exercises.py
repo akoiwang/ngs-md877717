@@ -405,6 +405,26 @@ FIXES = {
          "The final command should launch the genome viewer IGV." + IGV_NOTE),
     ],
     ("variant_calling", "variant-calling"): [
+        # MD877717: worked example of one pileup line (a real line from A_J.bam, not the Q1 site).
+        ("deleted bases are represented by asterisk *.",
+         "deleted bases are represented by asterisk *.\n\n"
+         "> 💡 **How to read one line.** Here is a real line from this file:\n>\n"
+         "> ```\n> 19   10314027   G   14   ,$..T.,.,.,...^],   ?@@4D5>>>>>>>>\n> ```\n>\n"
+         "> | Column | Value | Meaning |\n> |---|---|---|\n"
+         "> | 1 | `19` | chromosome 19 |\n"
+         "> | 2 | `10314027` | position on the chromosome |\n"
+         "> | 3 | `G` | the reference base at this position |\n"
+         "> | 4 | `14` | read depth: 14 reads cover this position |\n"
+         "> | 5 | `,$..T.,.,.,...^],` | one symbol per read: what each of the 14 reads has here |\n"
+         "> | 6 | `?@@4D5>>>>>>>>` | the base quality of each of those 14 bases |\n>\n"
+         "> In column 5, `.` = same as the reference on a forward read, `,` = same as the reference on a "
+         "reverse read, and `T` = this read has a **T** instead of the G (upper case = forward read, "
+         "lower case `t` = reverse read). `$` after a symbol means that read ends here; `^` means a read "
+         "starts here, and the character right after `^` (here `]`) is its mapping quality, not a base. "
+         "So this line has 13 reads that agree with the reference G and 1 forward read with a T, "
+         "probably a sequencing error.\n>\n"
+         "> `less -S` cuts long lines at the edge of the screen. Press the right arrow key to see "
+         "the rest of a line."),
         ("call varants against", "call variants against"),
     ],
     ("variant_calling", "visualisation"): [

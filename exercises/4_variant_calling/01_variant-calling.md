@@ -50,6 +50,25 @@ Each line corresponds to a position on the genome.
 
 The columns are: chromosome, position, reference base, read depth, read bases (dot . and comma , indicate match on the forward and on the reverse strand; ACGTN and acgtn a mismatch on the forward and the reverse strand) and the final column is the base qualities encoded into characters. The caret symbol ^ marks the start of a read (followed by the mapping quality encoded as an ASCII character), the dollar sign $ the end of a read, deleted bases are represented by asterisk *.
 
+> 💡 **How to read one line.** Here is a real line from this file:
+>
+> ```
+> 19   10314027   G   14   ,$..T.,.,.,...^],   ?@@4D5>>>>>>>>
+> ```
+>
+> | Column | Value | Meaning |
+> |---|---|---|
+> | 1 | `19` | chromosome 19 |
+> | 2 | `10314027` | position on the chromosome |
+> | 3 | `G` | the reference base at this position |
+> | 4 | `14` | read depth: 14 reads cover this position |
+> | 5 | `,$..T.,.,.,...^],` | one symbol per read: what each of the 14 reads has here |
+> | 6 | `?@@4D5>>>>>>>>` | the base quality of each of those 14 bases |
+>
+> In column 5, `.` = same as the reference on a forward read, `,` = same as the reference on a reverse read, and `T` = this read has a **T** instead of the G (upper case = forward read, lower case `t` = reverse read). `$` after a symbol means that read ends here; `^` means a read starts here, and the character right after `^` (here `]`) is its mapping quality, not a base. So this line has 13 reads that agree with the reference G and 1 forward read with a T, probably a sequencing error.
+>
+> `less -S` cuts long lines at the edge of the screen. Press the right arrow key to see the rest of a line.
+
 This output can be used for a simple consensus calling. One rarely needs this type of output. Instead, for a more sophisticated variant calling method, see the next section.
 
 ### Exercises
