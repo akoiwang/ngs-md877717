@@ -106,7 +106,11 @@ bcftools mpileup -a ?
 
 Now let's run the variant calling again, this time adding the `-a AD` option. We will also add the `-Ou` option so that it streams a binary uncompressed BCF into call. This is to avoid the unnecessary CPU overhead of formatting the internal binary format to plain text VCF only to be immediately formatted back to the internal binary format again.
 
-What each part of the command below means:
+```bash
+bcftools mpileup -a AD -f GRCm38_68.19.fa A_J.bam -Ou | bcftools call -mv -o out.vcf
+```
+
+What each part of the command above means:
 
 | Part | Meaning |
 |---|---|
@@ -122,10 +126,6 @@ What each part of the command below means:
 | `-o out.vcf` | the output file |
 
 Other output types you will meet with `-O`: `v` = plain-text VCF, `z` = compressed VCF (`.vcf.gz`), `b` = compressed BCF (`.bcf`). To see all options, type `bcftools mpileup` with nothing after it, or `bcftools call -h`.
-
-```bash
-bcftools mpileup -a AD -f GRCm38_68.19.fa A_J.bam -Ou | bcftools call -mv -o out.vcf
-```
 
 The result of variant calling is a **VCF file** (Variant Call Format): a header of lines starting with `#`, then one line per variant. Here we write plain-text VCF so you can read it with `less`. In real projects it is good practice to store calls as **compressed BCF** (the binary version of VCF), which is smaller and faster, and to index it so tools can jump to a region:
 

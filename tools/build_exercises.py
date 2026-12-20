@@ -406,9 +406,8 @@ FIXES = {
     ],
     ("variant_calling", "variant-calling"): [
         # MD877717: spell out every option of the main calling command, and recap VCF vs BCF.
-        ("formatted back to the internal binary format again.",
-         "formatted back to the internal binary format again.\n\n"
-         "What each part of the command below means:\n\n"
+        ("### Exercises\n\nLook at the content of the VCF file produced above",
+         "What each part of the command above means:\n\n"
          "| Part | Meaning |\n|---|---|\n"
          "| `bcftools mpileup` | look at all reads at each position and work out how likely each genotype is |\n"
          "| `-a AD` | also write the **AD** tag (allelic depth): how many reads support the reference and the alternate allele |\n"
@@ -422,8 +421,7 @@ FIXES = {
          "| `-o out.vcf` | the output file |\n\n"
          "Other output types you will meet with `-O`: `v` = plain-text VCF, `z` = compressed VCF (`.vcf.gz`), "
          "`b` = compressed BCF (`.bcf`). To see all options, type `bcftools mpileup` with nothing after it, "
-         "or `bcftools call -h`."),
-        ("### Exercises\n\nLook at the content of the VCF file produced above",
+         "or `bcftools call -h`." "\n\n"
          "The result of variant calling is a **VCF file** (Variant Call Format): a header of lines "
          "starting with `#`, then one line per variant. Here we write plain-text VCF so you can read "
          "it with `less`. In real projects it is good practice to store calls as **compressed BCF** "
