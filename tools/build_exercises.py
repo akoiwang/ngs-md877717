@@ -404,6 +404,11 @@ FIXES = {
         ("The final command should launch the genome viewer IGV.",
          "The final command should launch the genome viewer IGV." + IGV_NOTE),
     ],
+    ("variant_calling", "filtering"): [
+        # MD877717: Q1 "Remember" as a bulleted box, plus the shape of the full command.
+        ('Remember, the first value of the AD tag is the number of reference reads, the second is the number of alternate reads, therefore you will need to query the second value of the AD tag. The first value can be queried as AD[0] and the second as AD[1] (the allele indexes are zero-based).  In case of FORMAT fields, also the queried sample must be selected as  AD[sample:subfield] . Therefore add to the expression the condition AD[0:1] >= 25 to select the first (and in our case the only one) sample or  AD[*:1] >= 25 to select any sample for which the condition is valid.',
+         '> **Remember:**\n>\n> - The AD tag has two values: the **first** is the number of reference reads, the **second** is the number of alternate reads. You need the second one.\n> - The values are counted from zero: the first value is `AD[0]`, the second is `AD[1]`.\n> - AD is a FORMAT field (one value per sample), so you also choose the sample: `AD[sample:value]`.\n> - `AD[0:1] >= 25` means: first sample (the only one here), second value, at least 25.\n> - `AD[*:1] >= 25` means: any sample with at least 25 alternate reads.\n\n**Hint:** start from the last command above and add a third condition with `&&`. The full command has this structure:\n\n```\nbcftools query -f\'<same format as above>\' -i\'QUAL>=30 && type="snp" && <AD condition>\' out.vcf | head\n```'),
+    ],
     ("variant_calling", "variant-calling"): [
         # MD877717: spell out every option of the main calling command, and recap VCF vs BCF.
         ("### Exercises\n\nLook at the content of the VCF file produced above",

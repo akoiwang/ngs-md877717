@@ -44,7 +44,19 @@ bcftools query -f'%POS %QUAL [%GT %AD] %REF %ALT\n' -i'QUAL>=30 && type="snp"' o
 
 **Q1:** Can you print SNPs with QUAL bigger than 30 and require at least 25 alternate reads in the AD tag? 
 
-Remember, the first value of the AD tag is the number of reference reads, the second is the number of alternate reads, therefore you will need to query the second value of the AD tag. The first value can be queried as AD[0] and the second as AD[1] (the allele indexes are zero-based).  In case of FORMAT fields, also the queried sample must be selected as  AD[sample:subfield] . Therefore add to the expression the condition AD[0:1] >= 25 to select the first (and in our case the only one) sample or  AD[*:1] >= 25 to select any sample for which the condition is valid.
+> **Remember:**
+>
+> - The AD tag has two values: the **first** is the number of reference reads, the **second** is the number of alternate reads. You need the second one.
+> - The values are counted from zero: the first value is `AD[0]`, the second is `AD[1]`.
+> - AD is a FORMAT field (one value per sample), so you also choose the sample: `AD[sample:value]`.
+> - `AD[0:1] >= 25` means: first sample (the only one here), second value, at least 25.
+> - `AD[*:1] >= 25` means: any sample with at least 25 alternate reads.
+
+**Hint:** start from the last command above and add a third condition with `&&`. The full command has this structure:
+
+```
+bcftools query -f'<same format as above>' -i'QUAL>=30 && type="snp" && <AD condition>' out.vcf | head
+```
 
 Now we can filter our callset. In order to evaluate the quality, we will use bcftools stats to calculate the ratio of transitions vs transversions. We start by checking what is the ts/tv of the raw unfiltered callset. The `stats` command produces a text output, we extract the field of interest as follows:
 
