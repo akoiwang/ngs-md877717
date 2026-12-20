@@ -31,7 +31,7 @@ igv &
 
 Open the mouse reference genome.
 
-**Go to ' _Genomes -> Load Genome From Server…_ ' and select "Mouse mm10". This is a synonym for GRCm38, which is the current mouse assembly (reference genome)** 
+**Go to ' _Genomes -> Download Hosted Genome…_ ', type mm10 in the search box, select the mouse mm10 genome and click ' _OK_ '. mm10 is another name for GRCm38, the mouse reference genome our reads were aligned to. (The newest mouse assembly is GRCm39, also called mm39.)** 
 
 ## Load the alignment 
 

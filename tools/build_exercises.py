@@ -161,6 +161,13 @@ Does the first number match the length in the header? What fraction of chromosom
 
 # Replacements applied to every page (no error if absent).
 GLOBAL = [
+    # MD877717: newer IGV has no "Load Genome From Server"; mm10/GRCm38 is no longer the
+    # current mouse assembly (GRCm39/mm39 is, since 2020).
+    ("Go to ' _Genomes -> Load Genome From Server…_ ' and select \"Mouse mm10\". This is a "
+     "synonym for GRCm38, which is the current mouse assembly (reference genome)",
+     "Go to ' _Genomes -> Download Hosted Genome…_ ', type mm10 in the search box, select "
+     "the mouse mm10 genome and click ' _OK_ '. mm10 is another name for GRCm38, the mouse "
+     "reference genome our reads were aligned to. (The newest mouse assembly is GRCm39, also called mm39.)"),
     ("open a new terminal on your computer and type the command below",
      "type the command below into the Terminal on the right"),
     ("These are already installed on the VM you are using.",
