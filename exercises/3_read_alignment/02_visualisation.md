@@ -182,6 +182,19 @@ Your IGV session should look similar to:
 
 ![IGV](images/igv-final-view.png)
 
+### What the read colours mean
+
+With *colour alignments by insert size*, IGV compares how far apart the two reads of each pair are on the reference with what is normal for this library:
+
+- **Grey**: a normal pair. The two reads are the expected distance apart and face each other.
+- **Red**: the two reads are **further apart** on the reference than expected (larger insert size). In the sample they were close together, so something that is in the reference is missing from the sample between them: usually a **deletion**.
+- **Blue**: the two reads are **closer** than expected (smaller insert size), for example because the sample has extra DNA (an insertion) between them.
+- **Other colours** (green, teal, …): the mates face the wrong way, or the mate is on another chromosome. This can point to inversions, duplications or translocations.
+- **White / transparent reads**: mapping quality 0. The read fits equally well in more than one place, so its position is not reliable.
+- **Coloured ends of reads**: soft-clipped bases that did not match the reference.
+
+A few red or blue pairs scattered here and there are normal. Many of them stacked in one place, all spanning the same stretch, are evidence for a real structural change.
+
 ## Exercises
 1. Go to chromosome chr7, positions 87,483,625-87,484,330 using the navigation bar across the top. Take in the glorious view of a genome pileup. Stop and smell the roses! Click on stuff! Scroll around, zoom in and out a bit!
 

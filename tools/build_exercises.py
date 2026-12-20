@@ -349,6 +349,25 @@ FIXES = {
          "following questions:" + html_report_note("md5638_plot")),
     ],
     ("read_alignment", "visualisation"): [
+        # MD877717: explain the read colours (coloured by insert size) before the exercises.
+        ("![IGV](images/igv-final-view.png)",
+         "![IGV](images/igv-final-view.png)\n\n"
+         "### What the read colours mean\n\n"
+         "With *colour alignments by insert size*, IGV compares how far apart the two reads of each "
+         "pair are on the reference with what is normal for this library:\n\n"
+         "- **Grey**: a normal pair. The two reads are the expected distance apart and face each other.\n"
+         "- **Red**: the two reads are **further apart** on the reference than expected (larger "
+         "insert size). In the sample they were close together, so something that is in the "
+         "reference is missing from the sample between them: usually a **deletion**.\n"
+         "- **Blue**: the two reads are **closer** than expected (smaller insert size), for example "
+         "because the sample has extra DNA (an insertion) between them.\n"
+         "- **Other colours** (green, teal, …): the mates face the wrong way, or the mate is on "
+         "another chromosome. This can point to inversions, duplications or translocations.\n"
+         "- **White / transparent reads**: mapping quality 0. The read fits equally well in more "
+         "than one place, so its position is not reliable.\n"
+         "- **Coloured ends of reads**: soft-clipped bases that did not match the reference.\n\n"
+         "A few red or blue pairs scattered here and there are normal. Many of them stacked in one "
+         "place, all spanning the same stretch, are evidence for a real structural change."),
         ('![IGV - mismatch](images/igv-mismatch.png "IGV - mismatch")', ""),
         # MD877717: example from this exercise's own BAM (screenshot in tools/images/).
         ("by hovering over the coverage track. This will open a yellow box",
