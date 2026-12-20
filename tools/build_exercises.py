@@ -166,8 +166,8 @@ GLOBAL = [
     ("Go to ' _Genomes -> Load Genome From Server…_ ' and select \"Mouse mm10\". This is a "
      "synonym for GRCm38, which is the current mouse assembly (reference genome)",
      "Go to ' _Genomes -> Download Hosted Genome…_ ', type mm10 in the search box, select "
-     "the mouse mm10 genome. Leave the two options below the list on **Use remote sequence** and "
-     "**Use remote annotations** (IGV then reads the genome over the internet as you browse, instead "
+     "the mouse mm10 genome. Leave the two options below the list on \"Use remote sequence\" and "
+     "\"Use remote annotations\" (IGV then reads the genome over the internet as you browse, instead "
      "of downloading the whole mouse genome first), and click ' _OK_ '. mm10 is another name for GRCm38, the mouse "
      "reference genome our reads were aligned to. (The newest mouse assembly is GRCm39, also called mm39.)"),
     ("open a new terminal on your computer and type the command below",
