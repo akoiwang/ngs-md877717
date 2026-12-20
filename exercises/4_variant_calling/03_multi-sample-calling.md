@@ -86,20 +86,35 @@ Reading the three lines:
 
 ## Exercises
 
-**Q1:** What is the ts/tv of the raw calls and of the filtered set? `multi.filt.bcf` still contains every call, so the whole file is the raw set, and `FILTER="PASS"` selects the filtered set:
+**Q1:** What is the ts/tv of the raw calls and of the filtered set? Run these two commands one at a time.
+
+**All calls (the raw set):**
 
 ```bash
 bcftools stats multi.filt.bcf | grep TSTV | cut -f5
+```
+
+In plain words: *count the transitions and transversions in every variant in the file, whether it passed the filters or not, and show me the ts/tv ratio.* `multi.filt.bcf` still holds every call (failed ones are only labelled), so this is the raw set.
+
+**Only the calls that passed the filters:**
+
+```bash
 bcftools stats -i 'FILTER="PASS"' multi.filt.bcf | grep TSTV | cut -f5
 ```
 
+In plain words: *do the same, but include (`-i`) only the variants whose FILTER column says `PASS`.*
+
+In both commands, the part after `bcftools stats` is the same: `grep TSTV` keeps only the lines about transitions and transversions, and `cut -f5` takes the 5th column of those lines, which is the ts/tv ratio.
+
 How do the two numbers compare, and how do they compare with the single-sample results?
 
-**Q2:** What is the ts/tv of the removed sites? Use `-e` to keep only the sites that did **not** pass:
+**Q2:** What is the ts/tv of the removed sites?
 
 ```bash
 bcftools stats -e 'FILTER="PASS"' multi.filt.bcf | grep TSTV | cut -f5
 ```
+
+In plain words: *exclude (`-e`) the variants that passed, and show me the ts/tv of everything that is left*, i.e. only the calls the filters removed.
 
 Does it fit what you found for the single sample?
 
